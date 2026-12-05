@@ -385,7 +385,7 @@
       "id": "p20",
       "name": "Soothing Aloe Gel",
       "category": "Moisturizer",
-      "price": 399,
+      "price": 399, 
       "originalPrice": 499,
       "images": ["https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=700"],
       "description": "A lightweight aloe gel for refreshing and hydrating the skin.",

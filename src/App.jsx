@@ -4,6 +4,8 @@ import Home from './pages/Home'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import Products from './pages/Products'
+import ProductDetails from './pages/ProductDetails'
+import Cart from './pages/Cart'
 
 import MainLayout from './layouts/MainLayout'
 import ProtectedRoute from './routes/ProtectedRoute'
@@ -48,12 +50,21 @@ function App() {
           }
           />
 
+         <Route
+          path="/products/:id"
+          element={
+              <MainLayout>
+               <ProductDetails />
+              </MainLayout>
+          }
+          /> 
+
         <Route element={<ProtectedRoute/>}>
            <Route
             path="/cart"
             element={
               <MainLayout>
-                <h1 className="p-10 text-center text-3xl">Your Cart</h1>
+                 <Cart/>
               </MainLayout>
             }
           />

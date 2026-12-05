@@ -9,6 +9,12 @@ function Navbar() {
   const isAuthenticated = useSelector(
     (state)=>state.auth.isAuthenticated
   )
+  const cartItems = useSelector((state) => state.cart.items)
+
+  const cartCount = cartItems.reduce(
+    (total, item) => total + item.quantity,
+    0
+  )
 
   const handleLogout = () => {
     localStorage.removeItem('user')
@@ -33,7 +39,7 @@ function Navbar() {
         </Link>
 
         <Link to="/cart" className="text-sm hover:text-[#8A7565]">
-          Cart
+          Cart ({cartCount})
         </Link>
 
         {isAuthenticated ? (

@@ -1,7 +1,11 @@
+import {Link} from 'react-router-dom'
+
 function ProductCard({ product }) {
   return (
-    <div className="overflow-hidden rounded-lg bg-white shadow-sm">
-
+    <Link
+      to={`/products/${product.id}`}
+      className="block overflow-hidden rounded-lg bg-white shadow-sm"
+    >
       <div className="aspect-square bg-[#F0EBE4]">
         <img
           src={product.images[0]}
@@ -19,12 +23,32 @@ function ProductCard({ product }) {
           {product.name}
         </h3>
 
-        <p className="mt-2 font-semibold">
-          ₹{product.price}
+        <p className="mt-2 text-sm text-[#8A7565]">
+          ★ {product.rating} ({product.reviewCount} reviews)
+        </p>
+
+
+        <div className="mt-2 flex items-center gap-2">
+          <span className="font-semibold">
+            ₹{product.price}
+          </span>
+
+          {product.originalPrice > product.price && (
+            <span className="text-sm text-gray-400 line-through">
+              ₹{product.originalPrice}
+            </span>
+          )}
+        </div>
+
+       
+        <p className={`mt-3 text-xs font-medium ${
+          product.stock > 0 ? 'text-green-700' : 'text-red-600'
+        }`}>
+          {product.stock > 0 ? 'In Stock' : 'Out of Stock'}
         </p>
       </div>
 
-    </div>
+    </Link>
   )
 }
 
