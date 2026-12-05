@@ -7,6 +7,9 @@ import { addToCart } from '../redux/cartSlice'
 function ProductDetails() {
   const { id } = useParams()
 
+  const dispatch = useDispatch()
+
+
   const {
     data: product,
     isLoading,
@@ -16,6 +19,12 @@ function ProductDetails() {
     queryKey: ['product', id],
     queryFn: () => getProduct (id),
   })
+
+
+
+const handleAddToCart = () => {
+  dispatch(addToCart(product))
+}
 
   if (isLoading) {
     return <p className="p-10 text-center">Loading product...</p>
@@ -28,11 +37,7 @@ function ProductDetails() {
       </p>
     )
   }
-const dispatch = useDispatch()
 
-const handleAddToCart = () => {
-  dispatch(addToCart(product))
-}
 
 
   return (

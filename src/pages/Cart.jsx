@@ -1,8 +1,11 @@
 
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
+import {addToCart, decreaseQuantity,removeFromCart, clearCart} from '../redux/cartSlice'
 
 function Cart() {
   const cartItems = useSelector((state) => state.cart.items)
+
+  const dispatch = useDispatch()
 
   const totalPrice = cartItems.reduce(
     (total, item) => total + item.price * item.quantity,
@@ -24,6 +27,13 @@ function Cart() {
     <main className="mx-auto max-w-5xl px-6 py-12">
       <h1 className="text-3xl font-semibold">Your Cart</h1>
 
+      <button
+        onClick={() => dispatch(clearCart())}
+        className="mt-4 text-sm text-red-600 hover:text-red-800"
+        >
+        Clear Cart
+        </button>
+
       <div className="mt-8 space-y-6">
         {cartItems.map((item) => (
           <div
@@ -41,9 +51,32 @@ function Cart() {
               <p className="mt-2 text-[#8A7565]">
                 ₹{item.price}
               </p>
-              <p className="mt-1 text-sm">
-                Quantity: {item.quantity}
-              </p>
+            <div className="mt-3 flex items-center gap-3">
+            <button
+                onClick={() => dispatch(decreaseQuantity(item.id))}
+                className="rounded border px-3 py-1"
+            >
+                −
+            </button>
+
+            <span>{item.quantity}</span>
+
+            <button
+                onClick={() => dispatch(addToCart(item))}
+                disabled={item.quantity >= item.stock}
+                className="rounded border px-3 py-1 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+                +
+            </button>
+            </div>
+
+            <button
+            onClick={() => dispatch(removeFromCart(item.id))}
+            className="mt-3 text-sm text-red-600 hover:text-red-800"
+            >
+            Remove
+            </button>
+
             </div>
 
             <p className="font-semibold">
