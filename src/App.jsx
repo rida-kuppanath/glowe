@@ -6,6 +6,7 @@ import Register from './pages/Register'
 import Products from './pages/Products'
 import ProductDetails from './pages/ProductDetails'
 import Cart from './pages/Cart'
+import Checkout from './pages/Checkout'
 
 import MainLayout from './layouts/MainLayout'
 import ProtectedRoute from './routes/ProtectedRoute'
@@ -73,7 +74,7 @@ function App() {
             path="/checkout"
             element={
               <MainLayout>
-                <h1 className="p-10 text-center text-3xl">Checkout</h1>
+                <Checkout/>
               </MainLayout>
             }
           />

@@ -1,4 +1,3 @@
-
 {
   "products": [
     {
@@ -7,12 +6,29 @@
       "category": "Cleanser",
       "price": 549,
       "originalPrice": 699,
-      "images": ["https://images.unsplash.com/photo-1556228720-195a672e8a03?w=700"],
+      "images": [
+        "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=700"
+      ],
       "description": "A gentle daily cleanser that removes impurities without stripping the skin.",
-      "ingredients": ["Ceramides", "Glycerin", "Aloe Vera"],
-      "benefits": ["Gentle cleansing", "Hydration", "Skin barrier support"],
-      "skinTypes": ["Dry", "Sensitive", "Normal"],
-      "concerns": ["Dryness", "Sensitivity"],
+      "ingredients": [
+        "Ceramides",
+        "Glycerin",
+        "Aloe Vera"
+      ],
+      "benefits": [
+        "Gentle cleansing",
+        "Hydration",
+        "Skin barrier support"
+      ],
+      "skinTypes": [
+        "Dry",
+        "Sensitive",
+        "Normal"
+      ],
+      "concerns": [
+        "Dryness",
+        "Sensitivity"
+      ],
       "size": "150ml",
       "stock": 35,
       "rating": 4.8,
@@ -27,12 +43,28 @@
       "category": "Cleanser",
       "price": 449,
       "originalPrice": 549,
-      "images": ["https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700"],
+      "images": [
+        "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700"
+      ],
       "description": "A refreshing gel cleanser designed for oily and combination skin.",
-      "ingredients": ["Salicylic Acid", "Green Tea", "Niacinamide"],
-      "benefits": ["Removes excess oil", "Unclogs pores", "Refreshes skin"],
-      "skinTypes": ["Oily", "Combination"],
-      "concerns": ["Acne", "Excess Oil"],
+      "ingredients": [
+        "Salicylic Acid",
+        "Green Tea",
+        "Niacinamide"
+      ],
+      "benefits": [
+        "Removes excess oil",
+        "Unclogs pores",
+        "Refreshes skin"
+      ],
+      "skinTypes": [
+        "Oily",
+        "Combination"
+      ],
+      "concerns": [
+        "Acne",
+        "Excess Oil"
+      ],
       "size": "120ml",
       "stock": 28,
       "rating": 4.6,
@@ -47,12 +79,29 @@
       "category": "Serum",
       "price": 899,
       "originalPrice": 1099,
-      "images": ["https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=700"],
+      "images": [
+        "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=700"
+      ],
       "description": "A brightening serum formulated to improve the appearance of dull skin.",
-      "ingredients": ["Vitamin C", "Hyaluronic Acid", "Vitamin E"],
-      "benefits": ["Brighter appearance", "Antioxidant support", "Hydration"],
-      "skinTypes": ["Normal", "Combination", "Dry"],
-      "concerns": ["Dullness", "Dark Spots"],
+      "ingredients": [
+        "Vitamin C",
+        "Hyaluronic Acid",
+        "Vitamin E"
+      ],
+      "benefits": [
+        "Brighter appearance",
+        "Antioxidant support",
+        "Hydration"
+      ],
+      "skinTypes": [
+        "Normal",
+        "Combination",
+        "Dry"
+      ],
+      "concerns": [
+        "Dullness",
+        "Dark Spots"
+      ],
       "size": "30ml",
       "stock": 20,
       "rating": 4.9,
@@ -67,12 +116,28 @@
       "category": "Serum",
       "price": 749,
       "originalPrice": 899,
-      "images": ["https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=700"],
+      "images": [
+        "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=700"
+      ],
       "description": "A lightweight serum for improving the appearance of pores and uneven skin tone.",
-      "ingredients": ["Niacinamide", "Zinc PCA", "Glycerin"],
-      "benefits": ["Balances oil", "Refines pore appearance", "Smooths skin"],
-      "skinTypes": ["Oily", "Combination"],
-      "concerns": ["Large Pores", "Uneven Tone"],
+      "ingredients": [
+        "Niacinamide",
+        "Zinc PCA",
+        "Glycerin"
+      ],
+      "benefits": [
+        "Balances oil",
+        "Refines pore appearance",
+        "Smooths skin"
+      ],
+      "skinTypes": [
+        "Oily",
+        "Combination"
+      ],
+      "concerns": [
+        "Large Pores",
+        "Uneven Tone"
+      ],
       "size": "30ml",
       "stock": 25,
       "rating": 4.7,
@@ -87,12 +152,29 @@
       "category": "Serum",
       "price": 799,
       "originalPrice": 999,
-      "images": ["https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=700"],
+      "images": [
+        "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=700"
+      ],
       "description": "A moisture-rich serum that helps skin feel plump and hydrated.",
-      "ingredients": ["Hyaluronic Acid", "Panthenol", "Glycerin"],
-      "benefits": ["Deep hydration", "Plump appearance", "Soft skin"],
-      "skinTypes": ["Dry", "Normal", "Sensitive"],
-      "concerns": ["Dehydration", "Dryness"],
+      "ingredients": [
+        "Hyaluronic Acid",
+        "Panthenol",
+        "Glycerin"
+      ],
+      "benefits": [
+        "Deep hydration",
+        "Plump appearance",
+        "Soft skin"
+      ],
+      "skinTypes": [
+        "Dry",
+        "Normal",
+        "Sensitive"
+      ],
+      "concerns": [
+        "Dehydration",
+        "Dryness"
+      ],
       "size": "30ml",
       "stock": 18,
       "rating": 4.8,
@@ -107,12 +189,29 @@
       "category": "Moisturizer",
       "price": 699,
       "originalPrice": 849,
-      "images": ["https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=700"],
+      "images": [
+        "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=700"
+      ],
       "description": "A nourishing daily moisturizer that supports the skin barrier.",
-      "ingredients": ["Ceramides", "Shea Butter", "Squalane"],
-      "benefits": ["Barrier support", "Long-lasting moisture", "Softness"],
-      "skinTypes": ["Dry", "Normal", "Sensitive"],
-      "concerns": ["Dryness", "Damaged Barrier"],
+      "ingredients": [
+        "Ceramides",
+        "Shea Butter",
+        "Squalane"
+      ],
+      "benefits": [
+        "Barrier support",
+        "Long-lasting moisture",
+        "Softness"
+      ],
+      "skinTypes": [
+        "Dry",
+        "Normal",
+        "Sensitive"
+      ],
+      "concerns": [
+        "Dryness",
+        "Damaged Barrier"
+      ],
       "size": "50g",
       "stock": 30,
       "rating": 4.8,
@@ -127,12 +226,29 @@
       "category": "Moisturizer",
       "price": 649,
       "originalPrice": 799,
-      "images": ["https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=700"],
+      "images": [
+        "https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=700"
+      ],
       "description": "A lightweight water-based moisturizer with a fresh finish.",
-      "ingredients": ["Hyaluronic Acid", "Aloe Vera", "Green Tea"],
-      "benefits": ["Lightweight hydration", "Non-greasy feel", "Fresh finish"],
-      "skinTypes": ["Oily", "Combination", "Normal"],
-      "concerns": ["Dehydration", "Excess Oil"],
+      "ingredients": [
+        "Hyaluronic Acid",
+        "Aloe Vera",
+        "Green Tea"
+      ],
+      "benefits": [
+        "Lightweight hydration",
+        "Non-greasy feel",
+        "Fresh finish"
+      ],
+      "skinTypes": [
+        "Oily",
+        "Combination",
+        "Normal"
+      ],
+      "concerns": [
+        "Dehydration",
+        "Excess Oil"
+      ],
       "size": "50g",
       "stock": 22,
       "rating": 4.6,
@@ -147,12 +263,28 @@
       "category": "Moisturizer",
       "price": 999,
       "originalPrice": 1199,
-      "images": ["https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700"],
+      "images": [
+        "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700"
+      ],
       "description": "A rich night cream designed to nourish skin while you sleep.",
-      "ingredients": ["Peptides", "Ceramides", "Squalane"],
-      "benefits": ["Nourishment", "Moisture retention", "Softer skin"],
-      "skinTypes": ["Dry", "Normal"],
-      "concerns": ["Dryness", "Fine Lines"],
+      "ingredients": [
+        "Peptides",
+        "Ceramides",
+        "Squalane"
+      ],
+      "benefits": [
+        "Nourishment",
+        "Moisture retention",
+        "Softer skin"
+      ],
+      "skinTypes": [
+        "Dry",
+        "Normal"
+      ],
+      "concerns": [
+        "Dryness",
+        "Fine Lines"
+      ],
       "size": "50g",
       "stock": 15,
       "rating": 4.9,
@@ -167,12 +299,27 @@
       "category": "Sunscreen",
       "price": 799,
       "originalPrice": 949,
-      "images": ["https://images.unsplash.com/photo-1556228720-195a672e8a03?w=700"],
+      "images": [
+        "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=700"
+      ],
       "description": "A daily broad-spectrum SPF 50 sunscreen for everyday sun protection.",
-      "ingredients": ["UV Filters", "Vitamin E", "Glycerin"],
-      "benefits": ["Broad-spectrum protection", "Hydration", "Daily protection"],
-      "skinTypes": ["All Skin Types"],
-      "concerns": ["Sun Exposure", "Dark Spots"],
+      "ingredients": [
+        "UV Filters",
+        "Vitamin E",
+        "Glycerin"
+      ],
+      "benefits": [
+        "Broad-spectrum protection",
+        "Hydration",
+        "Daily protection"
+      ],
+      "skinTypes": [
+        "All Skin Types"
+      ],
+      "concerns": [
+        "Sun Exposure",
+        "Dark Spots"
+      ],
       "size": "50ml",
       "stock": 40,
       "rating": 4.8,
@@ -187,12 +334,28 @@
       "category": "Sunscreen",
       "price": 849,
       "originalPrice": 999,
-      "images": ["https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=700"],
+      "images": [
+        "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=700"
+      ],
       "description": "A lightweight sunscreen designed for a comfortable matte finish.",
-      "ingredients": ["UV Filters", "Niacinamide", "Silica"],
-      "benefits": ["Sun protection", "Matte finish", "Oil control"],
-      "skinTypes": ["Oily", "Combination"],
-      "concerns": ["Excess Oil", "Sun Exposure"],
+      "ingredients": [
+        "UV Filters",
+        "Niacinamide",
+        "Silica"
+      ],
+      "benefits": [
+        "Sun protection",
+        "Matte finish",
+        "Oil control"
+      ],
+      "skinTypes": [
+        "Oily",
+        "Combination"
+      ],
+      "concerns": [
+        "Excess Oil",
+        "Sun Exposure"
+      ],
       "size": "50ml",
       "stock": 26,
       "rating": 4.7,
@@ -207,12 +370,29 @@
       "category": "Toner",
       "price": 499,
       "originalPrice": 599,
-      "images": ["https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=700"],
+      "images": [
+        "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=700"
+      ],
       "description": "A refreshing toner that helps hydrate and refresh the skin.",
-      "ingredients": ["Rose Water", "Glycerin", "Panthenol"],
-      "benefits": ["Refreshes skin", "Light hydration", "Softens skin"],
-      "skinTypes": ["Dry", "Normal", "Sensitive"],
-      "concerns": ["Dryness", "Dullness"],
+      "ingredients": [
+        "Rose Water",
+        "Glycerin",
+        "Panthenol"
+      ],
+      "benefits": [
+        "Refreshes skin",
+        "Light hydration",
+        "Softens skin"
+      ],
+      "skinTypes": [
+        "Dry",
+        "Normal",
+        "Sensitive"
+      ],
+      "concerns": [
+        "Dryness",
+        "Dullness"
+      ],
       "size": "150ml",
       "stock": 32,
       "rating": 4.5,
@@ -227,12 +407,28 @@
       "category": "Toner",
       "price": 599,
       "originalPrice": 749,
-      "images": ["https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=700"],
+      "images": [
+        "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=700"
+      ],
       "description": "A balancing toner for oily skin and the appearance of enlarged pores.",
-      "ingredients": ["Niacinamide", "Green Tea", "Witch Hazel"],
-      "benefits": ["Balances skin", "Refines pore appearance", "Refreshes"],
-      "skinTypes": ["Oily", "Combination"],
-      "concerns": ["Large Pores", "Excess Oil"],
+      "ingredients": [
+        "Niacinamide",
+        "Green Tea",
+        "Witch Hazel"
+      ],
+      "benefits": [
+        "Balances skin",
+        "Refines pore appearance",
+        "Refreshes"
+      ],
+      "skinTypes": [
+        "Oily",
+        "Combination"
+      ],
+      "concerns": [
+        "Large Pores",
+        "Excess Oil"
+      ],
       "size": "150ml",
       "stock": 19,
       "rating": 4.6,
@@ -247,12 +443,29 @@
       "category": "Face Mask",
       "price": 549,
       "originalPrice": 649,
-      "images": ["https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=700"],
+      "images": [
+        "https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=700"
+      ],
       "description": "A comforting wash-off mask for skin that needs extra care.",
-      "ingredients": ["Colloidal Oatmeal", "Aloe Vera", "Panthenol"],
-      "benefits": ["Comforts skin", "Softens skin", "Hydrates"],
-      "skinTypes": ["Dry", "Sensitive", "Normal"],
-      "concerns": ["Sensitivity", "Dryness"],
+      "ingredients": [
+        "Colloidal Oatmeal",
+        "Aloe Vera",
+        "Panthenol"
+      ],
+      "benefits": [
+        "Comforts skin",
+        "Softens skin",
+        "Hydrates"
+      ],
+      "skinTypes": [
+        "Dry",
+        "Sensitive",
+        "Normal"
+      ],
+      "concerns": [
+        "Sensitivity",
+        "Dryness"
+      ],
       "size": "75g",
       "stock": 21,
       "rating": 4.7,
@@ -267,12 +480,28 @@
       "category": "Face Mask",
       "price": 599,
       "originalPrice": 749,
-      "images": ["https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700"],
+      "images": [
+        "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700"
+      ],
       "description": "A clay mask that helps absorb excess oil and refresh the skin.",
-      "ingredients": ["Kaolin Clay", "Charcoal", "Green Tea"],
-      "benefits": ["Absorbs excess oil", "Purifies skin", "Fresh appearance"],
-      "skinTypes": ["Oily", "Combination"],
-      "concerns": ["Excess Oil", "Congestion"],
+      "ingredients": [
+        "Kaolin Clay",
+        "Charcoal",
+        "Green Tea"
+      ],
+      "benefits": [
+        "Absorbs excess oil",
+        "Purifies skin",
+        "Fresh appearance"
+      ],
+      "skinTypes": [
+        "Oily",
+        "Combination"
+      ],
+      "concerns": [
+        "Excess Oil",
+        "Congestion"
+      ],
       "size": "75g",
       "stock": 17,
       "rating": 4.5,
@@ -287,12 +516,26 @@
       "category": "Lip Care",
       "price": 299,
       "originalPrice": 399,
-      "images": ["https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=700"],
+      "images": [
+        "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=700"
+      ],
       "description": "A nourishing lip treatment for soft, comfortable lips.",
-      "ingredients": ["Shea Butter", "Jojoba Oil", "Vitamin E"],
-      "benefits": ["Softens lips", "Moisturizes", "Smooth finish"],
-      "skinTypes": ["All Skin Types"],
-      "concerns": ["Dry Lips"],
+      "ingredients": [
+        "Shea Butter",
+        "Jojoba Oil",
+        "Vitamin E"
+      ],
+      "benefits": [
+        "Softens lips",
+        "Moisturizes",
+        "Smooth finish"
+      ],
+      "skinTypes": [
+        "All Skin Types"
+      ],
+      "concerns": [
+        "Dry Lips"
+      ],
       "size": "15g",
       "stock": 45,
       "rating": 4.8,
@@ -307,12 +550,26 @@
       "category": "Lip Care",
       "price": 399,
       "originalPrice": 499,
-      "images": ["https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=700"],
+      "images": [
+        "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=700"
+      ],
       "description": "A rich overnight lip mask for extra nourishment.",
-      "ingredients": ["Ceramides", "Shea Butter", "Squalane"],
-      "benefits": ["Nourishment", "Soft lips", "Moisture retention"],
-      "skinTypes": ["All Skin Types"],
-      "concerns": ["Dry Lips"],
+      "ingredients": [
+        "Ceramides",
+        "Shea Butter",
+        "Squalane"
+      ],
+      "benefits": [
+        "Nourishment",
+        "Soft lips",
+        "Moisture retention"
+      ],
+      "skinTypes": [
+        "All Skin Types"
+      ],
+      "concerns": [
+        "Dry Lips"
+      ],
       "size": "20g",
       "stock": 24,
       "rating": 4.7,
@@ -327,12 +584,28 @@
       "category": "Body Care",
       "price": 599,
       "originalPrice": 699,
-      "images": ["https://images.unsplash.com/photo-1556228720-195a672e8a03?w=700"],
+      "images": [
+        "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=700"
+      ],
       "description": "A lightweight body lotion for everyday skin hydration.",
-      "ingredients": ["Shea Butter", "Glycerin", "Vitamin E"],
-      "benefits": ["Hydrates skin", "Softens texture", "Smooth finish"],
-      "skinTypes": ["Dry", "Normal"],
-      "concerns": ["Body Dryness", "Rough Texture"],
+      "ingredients": [
+        "Shea Butter",
+        "Glycerin",
+        "Vitamin E"
+      ],
+      "benefits": [
+        "Hydrates skin",
+        "Softens texture",
+        "Smooth finish"
+      ],
+      "skinTypes": [
+        "Dry",
+        "Normal"
+      ],
+      "concerns": [
+        "Body Dryness",
+        "Rough Texture"
+      ],
       "size": "200ml",
       "stock": 30,
       "rating": 4.6,
@@ -347,12 +620,28 @@
       "category": "Body Care",
       "price": 699,
       "originalPrice": 849,
-      "images": ["https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700"],
+      "images": [
+        "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700"
+      ],
       "description": "A rich body butter that helps nourish dry skin.",
-      "ingredients": ["Cocoa Butter", "Shea Butter", "Jojoba Oil"],
-      "benefits": ["Rich nourishment", "Softens skin", "Locks in moisture"],
-      "skinTypes": ["Dry", "Very Dry"],
-      "concerns": ["Body Dryness", "Rough Texture"],
+      "ingredients": [
+        "Cocoa Butter",
+        "Shea Butter",
+        "Jojoba Oil"
+      ],
+      "benefits": [
+        "Rich nourishment",
+        "Softens skin",
+        "Locks in moisture"
+      ],
+      "skinTypes": [
+        "Dry",
+        "Very Dry"
+      ],
+      "concerns": [
+        "Body Dryness",
+        "Rough Texture"
+      ],
       "size": "200g",
       "stock": 14,
       "rating": 4.8,
@@ -367,12 +656,29 @@
       "category": "Serum",
       "price": 1099,
       "originalPrice": 1299,
-      "images": ["https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=700"],
+      "images": [
+        "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=700"
+      ],
       "description": "A peptide serum designed to improve the appearance of fine lines.",
-      "ingredients": ["Peptides", "Hyaluronic Acid", "Panthenol"],
-      "benefits": ["Hydration", "Smoother appearance", "Skin conditioning"],
-      "skinTypes": ["Normal", "Dry", "Combination"],
-      "concerns": ["Fine Lines", "Dehydration"],
+      "ingredients": [
+        "Peptides",
+        "Hyaluronic Acid",
+        "Panthenol"
+      ],
+      "benefits": [
+        "Hydration",
+        "Smoother appearance",
+        "Skin conditioning"
+      ],
+      "skinTypes": [
+        "Normal",
+        "Dry",
+        "Combination"
+      ],
+      "concerns": [
+        "Fine Lines",
+        "Dehydration"
+      ],
       "size": "30ml",
       "stock": 12,
       "rating": 4.9,
@@ -385,14 +691,31 @@
       "id": "p20",
       "name": "Soothing Aloe Gel",
       "category": "Moisturizer",
-      "price": 399, 
+      "price": 399,
       "originalPrice": 499,
-      "images": ["https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=700"],
+      "images": [
+        "https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=700"
+      ],
       "description": "A lightweight aloe gel for refreshing and hydrating the skin.",
-      "ingredients": ["Aloe Vera", "Glycerin", "Panthenol"],
-      "benefits": ["Light hydration", "Refreshing feel", "Soothes dry skin"],
-      "skinTypes": ["Oily", "Normal", "Sensitive"],
-      "concerns": ["Dehydration", "Sensitivity"],
+      "ingredients": [
+        "Aloe Vera",
+        "Glycerin",
+        "Panthenol"
+      ],
+      "benefits": [
+        "Light hydration",
+        "Refreshing feel",
+        "Soothes dry skin"
+      ],
+      "skinTypes": [
+        "Oily",
+        "Normal",
+        "Sensitive"
+      ],
+      "concerns": [
+        "Dehydration",
+        "Sensitivity"
+      ],
       "size": "100ml",
       "stock": 0,
       "rating": 4.5,
@@ -430,5 +753,60 @@
       }
     }
   ],
-  "orders": []
+  "orders": [
+    {
+      "userId": "u1",
+      "items": [
+        {
+          "id": "p3",
+          "name": "Vitamin C Glow Serum",
+          "category": "Serum",
+          "price": 899,
+          "originalPrice": 1099,
+          "images": [
+            "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=700"
+          ],
+          "description": "A brightening serum formulated to improve the appearance of dull skin.",
+          "ingredients": [
+            "Vitamin C",
+            "Hyaluronic Acid",
+            "Vitamin E"
+          ],
+          "benefits": [
+            "Brighter appearance",
+            "Antioxidant support",
+            "Hydration"
+          ],
+          "skinTypes": [
+            "Normal",
+            "Combination",
+            "Dry"
+          ],
+          "concerns": [
+            "Dullness",
+            "Dark Spots"
+          ],
+          "size": "30ml",
+          "stock": 20,
+          "rating": 4.9,
+          "reviewCount": 210,
+          "featured": true,
+          "isNew": true,
+          "howToUse": "Apply a few drops to clean skin in the morning.",
+          "quantity": 1
+        }
+      ],
+      "total": 899,
+      "address": {
+        "street": "yuhjik",
+        "city": "yhjkm",
+        "state": "uhijkm",
+        "pinCode": "ghbnjkm"
+      },
+      "status": "placed",
+      "createdAt": "2026-12-06T05:41:51.779Z",
+      "id": "2R8yK6ol2l0"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
