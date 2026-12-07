@@ -9,6 +9,9 @@ function Products() {
   const [category, setCategory] = useState('All')
   const [sort,setSort]= useState("")
 
+  const [currentPage, setCurrentPage] = useState(1)
+  const productsPerPage = 8
+
 const {
     data:products,
     isLoading,
@@ -42,6 +45,15 @@ const sortedProducts = [...filteredProducts].sort((a, b) => {
   return 0
 })
 
+const totalPages = Math.ceil(sortedProducts.length / productsPerPage)
+
+const startIndex = (currentPage - 1) * productsPerPage
+
+const currentProducts = sortedProducts.slice(
+  startIndex,
+  startIndex + productsPerPage
+)
+
 if(isLoading){
     return <p className="p-10 text-center">Loading Products...</p>
 }
@@ -66,12 +78,18 @@ if (isError) {
         type="text"
         placeholder="Search skincare products..."
         value={search}
-        onChange={(e) => setSearch(e.target.value)}
+        onChange={(e) => {
+            setSearch(e.target.value)
+            setCurrentPage(1)
+          }}
         className="mt-6 w-full max-w-md rounded-md border border-[#D8CFC5] bg-white px-4 py-3 outline-none focus:border-[#8A7565]"
       />
       <select
         value={category}
-        onChange={(e) => setCategory(e.target.value)}
+        onChange={(e) => {
+            setCategory(e.target.value)
+            setCurrentPage(1)
+          }}
         className="mt-4 w-full max-w-md rounded-md border border-[#D8CFC5] bg-white px-4 py-3"
       >
         <option value="All">All Categories</option>
@@ -92,7 +110,10 @@ if (isError) {
 
       <select
         value={sort}
-        onChange={(e) => setSort(e.target.value)}
+        onChange={(e) => {
+            setSort(e.target.value)
+            setCurrentPage(1)
+          }}
         className="mt-4 w-full max-w-md rounded-md border border-[#D8CFC5] bg-white px-4 py-3"
       >
         <option value="">Sort by Price</option>
@@ -101,10 +122,33 @@ if (isError) {
       </select>
 
      <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {sortedProducts.map((product) => (
+        {currentProducts.map((product) => (
             <ProductCard key={product.id} product={product} />
         ))}
     </div>
+        {totalPages > 1 && (
+          <div className="mt-10 flex items-center justify-center gap-4">
+            <button
+              onClick={() => setCurrentPage((prev) => prev - 1)}
+              disabled={currentPage === 1}
+              className="rounded-md border px-5 py-2 disabled:opacity-40"
+            >
+              Previous
+            </button>
+
+            <span>
+              Page {currentPage} of {totalPages}
+            </span>
+
+            <button
+              onClick={() => setCurrentPage((prev) => prev + 1)}
+              disabled={currentPage === totalPages}
+              className="rounded-md border px-5 py-2 disabled:opacity-40"
+            >
+              Next
+            </button>
+          </div>
+        )}    
     </main>
   )
 }
