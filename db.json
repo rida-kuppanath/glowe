@@ -806,6 +806,187 @@
       "status": "placed",
       "createdAt": "2026-12-06T05:41:51.779Z",
       "id": "2R8yK6ol2l0"
+    },
+    {
+      "userId": "u1",
+      "items": [
+        {
+          "id": "p3",
+          "name": "Vitamin C Glow Serum",
+          "category": "Serum",
+          "price": 899,
+          "originalPrice": 1099,
+          "images": [
+            "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=700"
+          ],
+          "description": "A brightening serum formulated to improve the appearance of dull skin.",
+          "ingredients": [
+            "Vitamin C",
+            "Hyaluronic Acid",
+            "Vitamin E"
+          ],
+          "benefits": [
+            "Brighter appearance",
+            "Antioxidant support",
+            "Hydration"
+          ],
+          "skinTypes": [
+            "Normal",
+            "Combination",
+            "Dry"
+          ],
+          "concerns": [
+            "Dullness",
+            "Dark Spots"
+          ],
+          "size": "30ml",
+          "stock": 20,
+          "rating": 4.9,
+          "reviewCount": 210,
+          "featured": true,
+          "isNew": true,
+          "howToUse": "Apply a few drops to clean skin in the morning.",
+          "quantity": 1
+        }
+      ],
+      "total": 899,
+      "address": {
+        "street": "yuhjik",
+        "city": "yhjkm",
+        "state": "uhijkm",
+        "pinCode": "ftyghujiko"
+      },
+      "status": "placed",
+      "createdAt": "2026-12-07T12:52:46.384Z",
+      "id": "EyNajMfmzn4"
+    },
+    {
+      "userId": "u1",
+      "items": [
+        {
+          "id": "p3",
+          "name": "Vitamin C Glow Serum",
+          "category": "Serum",
+          "price": 899,
+          "originalPrice": 1099,
+          "images": [
+            "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=700"
+          ],
+          "description": "A brightening serum formulated to improve the appearance of dull skin.",
+          "ingredients": [
+            "Vitamin C",
+            "Hyaluronic Acid",
+            "Vitamin E"
+          ],
+          "benefits": [
+            "Brighter appearance",
+            "Antioxidant support",
+            "Hydration"
+          ],
+          "skinTypes": [
+            "Normal",
+            "Combination",
+            "Dry"
+          ],
+          "concerns": [
+            "Dullness",
+            "Dark Spots"
+          ],
+          "size": "30ml",
+          "stock": 20,
+          "rating": 4.9,
+          "reviewCount": 210,
+          "featured": true,
+          "isNew": true,
+          "howToUse": "Apply a few drops to clean skin in the morning.",
+          "quantity": 1
+        },
+        {
+          "id": "p4",
+          "name": "Niacinamide Pore Serum",
+          "category": "Serum",
+          "price": 749,
+          "originalPrice": 899,
+          "images": [
+            "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=700"
+          ],
+          "description": "A lightweight serum for improving the appearance of pores and uneven skin tone.",
+          "ingredients": [
+            "Niacinamide",
+            "Zinc PCA",
+            "Glycerin"
+          ],
+          "benefits": [
+            "Balances oil",
+            "Refines pore appearance",
+            "Smooths skin"
+          ],
+          "skinTypes": [
+            "Oily",
+            "Combination"
+          ],
+          "concerns": [
+            "Large Pores",
+            "Uneven Tone"
+          ],
+          "size": "30ml",
+          "stock": 25,
+          "rating": 4.7,
+          "reviewCount": 156,
+          "featured": true,
+          "isNew": false,
+          "howToUse": "Apply 2-3 drops after cleansing.",
+          "quantity": 1
+        },
+        {
+          "id": "p11",
+          "name": "Rose Water Hydrating Toner",
+          "category": "Toner",
+          "price": 499,
+          "originalPrice": 599,
+          "images": [
+            "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=700"
+          ],
+          "description": "A refreshing toner that helps hydrate and refresh the skin.",
+          "ingredients": [
+            "Rose Water",
+            "Glycerin",
+            "Panthenol"
+          ],
+          "benefits": [
+            "Refreshes skin",
+            "Light hydration",
+            "Softens skin"
+          ],
+          "skinTypes": [
+            "Dry",
+            "Normal",
+            "Sensitive"
+          ],
+          "concerns": [
+            "Dryness",
+            "Dullness"
+          ],
+          "size": "150ml",
+          "stock": 32,
+          "rating": 4.5,
+          "reviewCount": 74,
+          "featured": false,
+          "isNew": false,
+          "howToUse": "Apply with clean hands or a cotton pad after cleansing.",
+          "quantity": 1
+        }
+      ],
+      "total": 2147,
+      "address": {
+        "street": "3irejkn",
+        "city": "owepkls,",
+        "state": "okwpedsl,",
+        "pinCode": "oedklm,"
+      },
+      "status": "placed",
+      "createdAt": "2026-12-07T12:59:13.101Z",
+      "id": "Hfy3ep916lc"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

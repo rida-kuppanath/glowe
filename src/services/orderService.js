@@ -9,3 +9,9 @@ export const createOrder= async (orderData)=>{
     )
     return response.data
 }
+
+export const getOrders =async ()=>{
+    const response =await axios.get(`${BASE_URL}/orders`)
+
+    return response.data
+}

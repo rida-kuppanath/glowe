@@ -7,6 +7,7 @@ import Products from './pages/Products'
 import ProductDetails from './pages/ProductDetails'
 import Cart from './pages/Cart'
 import Checkout from './pages/Checkout'
+import Orders from './pages/Orders'
 
 import MainLayout from './layouts/MainLayout'
 import ProtectedRoute from './routes/ProtectedRoute'
@@ -83,7 +84,7 @@ function App() {
             path="/orders"
             element={
               <MainLayout>
-                <h1 className="p-10 text-center text-3xl">My Orders</h1>
+                <Orders/>
               </MainLayout>
             }
           />
