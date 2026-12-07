@@ -24,3 +24,24 @@ export const loginUser= async ({email,password})=>{
     return safeuser
 
 }
+
+export const registerUser = async (userData) => {
+  const response = await axios.get(`${BASE_URL}/users`, {
+    params: { email: userData.email },
+  })
+
+  if (response.data.length > 0) {
+    throw new Error('An account with this email already exists.')
+  }
+
+  const { confirmPassword, ...newUser } = userData
+
+  const createResponse = await axios.post(
+    `${BASE_URL}/users`,
+    newUser
+  )
+
+  const { password: _, ...safeUser } = createResponse.data
+
+  return safeUser
+}

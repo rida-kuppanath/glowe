@@ -751,6 +751,12 @@
         "state": "Kerala",
         "postalCode": "673001"
       }
+    },
+    {
+      "name": "demo ",
+      "email": "demo@gmail.com",
+      "password": "demo123",
+      "id": "QgyfwSmgTUM"
     }
   ],
   "orders": [
