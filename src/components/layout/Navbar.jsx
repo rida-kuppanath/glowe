@@ -38,6 +38,8 @@ function Navbar() {
           Shop
         </Link>
 
+        <Link to="/wishlist">Wishlist</Link>
+
         <Link to="/cart" className="text-sm hover:text-[#8A7565]">
           Cart ({cartCount})
         </Link>

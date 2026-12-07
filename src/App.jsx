@@ -8,6 +8,7 @@ import ProductDetails from './pages/ProductDetails'
 import Cart from './pages/Cart'
 import Checkout from './pages/Checkout'
 import Orders from './pages/Orders'
+import Wishlist from './pages/Wishlist'
 
 import MainLayout from './layouts/MainLayout'
 import ProtectedRoute from './routes/ProtectedRoute'
@@ -59,6 +60,11 @@ function App() {
                <ProductDetails />
               </MainLayout>
           }
+          /> 
+
+         <Route
+            path="/wishlist"
+            element={<MainLayout><Wishlist /></MainLayout>}
           /> 
 
         <Route element={<ProtectedRoute/>}>
