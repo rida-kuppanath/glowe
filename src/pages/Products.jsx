@@ -2,11 +2,15 @@ import { useState } from "react"
 import { useQuery } from "@tanstack/react-query"
 import { getProducts } from "../services/productService"
 import ProductCard from "../components/product/ProductCard"
+import { useSearchParams } from 'react-router-dom'
 
 function Products() {
 
   const [search,setSearch]=useState("")
-  const [category, setCategory] = useState('All')
+
+  const [searchParams, setSearchParams] = useSearchParams()
+  const category = searchParams.get('category') || 'All'
+
   const [sort,setSort]= useState("")
 
   const [currentPage, setCurrentPage] = useState(1)
@@ -87,7 +91,11 @@ if (isError) {
       <select
         value={category}
         onChange={(e) => {
-            setCategory(e.target.value)
+              setSearchParams(
+                e.target.value === 'ALL'
+                  ? {}
+                  : { category: e.target.value }
+              )
             setCurrentPage(1)
           }}
         className="mt-4 w-full max-w-md rounded-md border border-[#D8CFC5] bg-white px-4 py-3"
