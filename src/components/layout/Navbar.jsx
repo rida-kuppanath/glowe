@@ -84,6 +84,16 @@ function Navbar() {
               {isDropdownOpen && (
                 <div className="absolute right-0 z-50 mt-3 w-48 rounded-md bg-white py-2 shadow-lg">
                   <Link
+                    to="/profile"
+                    onClick={() => {
+                      setIsDropdownOpen(false)
+                      setIsMenuOpen(false)
+                    }}
+                    className="block px-4 py-2 text-sm hover:bg-[#F8F5F0]"
+                  >
+                    My Profile</Link>
+
+                  <Link
                     to="/orders"
                     onClick={() => setIsDropdownOpen(false)}
                     className="block px-4 py-2 text-sm hover:bg-[#F8F5F0]"

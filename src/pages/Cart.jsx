@@ -1,6 +1,7 @@
 
 import { useDispatch, useSelector } from 'react-redux'
 import {addToCart, decreaseQuantity,removeFromCart, clearCart} from '../redux/cartSlice'
+import { Link } from 'react-router-dom'
 
 function Cart() {
   const cartItems = useSelector((state) => state.cart.items)
@@ -91,6 +92,12 @@ function Cart() {
           Total: ₹{totalPrice}
         </p>
       </div>
+      <Link
+        to="/checkout"
+        className="mt-6 inline-block rounded-md bg-[#292725] px-6 py-3 text-white transition hover:bg-[#8A7565]"
+      >
+        Proceed to Checkout
+      </Link>
     </main>
   )
 }

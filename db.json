@@ -993,6 +993,111 @@
       "status": "placed",
       "createdAt": "2026-12-07T12:59:13.101Z",
       "id": "Hfy3ep916lc"
+    },
+    {
+      "userId": "u1",
+      "items": [
+        {
+          "id": "p3",
+          "name": "Vitamin C Glow Serum",
+          "category": "Serum",
+          "price": 899,
+          "originalPrice": 1099,
+          "images": [
+            "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=700"
+          ],
+          "description": "A brightening serum formulated to improve the appearance of dull skin.",
+          "ingredients": [
+            "Vitamin C",
+            "Hyaluronic Acid",
+            "Vitamin E"
+          ],
+          "benefits": [
+            "Brighter appearance",
+            "Antioxidant support",
+            "Hydration"
+          ],
+          "skinTypes": [
+            "Normal",
+            "Combination",
+            "Dry"
+          ],
+          "concerns": [
+            "Dullness",
+            "Dark Spots"
+          ],
+          "size": "30ml",
+          "stock": 20,
+          "rating": 4.9,
+          "reviewCount": 210,
+          "featured": true,
+          "isNew": true,
+          "howToUse": "Apply a few drops to clean skin in the morning.",
+          "quantity": 2
+        }
+      ],
+      "total": 1798,
+      "address": {
+        "street": "yuhjik",
+        "city": "yhjkm",
+        "state": "uhijkm",
+        "pinCode": "ryuefgdhjskna"
+      },
+      "status": "placed",
+      "createdAt": "2026-12-08T06:59:14.248Z",
+      "id": "VkDHAYhhNcg"
+    },
+    {
+      "userId": "u1",
+      "items": [
+        {
+          "id": "p8",
+          "name": "Overnight Repair Cream",
+          "category": "Moisturizer",
+          "price": 999,
+          "originalPrice": 1199,
+          "images": [
+            "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700"
+          ],
+          "description": "A rich night cream designed to nourish skin while you sleep.",
+          "ingredients": [
+            "Peptides",
+            "Ceramides",
+            "Squalane"
+          ],
+          "benefits": [
+            "Nourishment",
+            "Moisture retention",
+            "Softer skin"
+          ],
+          "skinTypes": [
+            "Dry",
+            "Normal"
+          ],
+          "concerns": [
+            "Dryness",
+            "Fine Lines"
+          ],
+          "size": "50g",
+          "stock": 15,
+          "rating": 4.9,
+          "reviewCount": 87,
+          "featured": false,
+          "isNew": false,
+          "howToUse": "Apply as the final step of your evening routine.",
+          "quantity": 2
+        }
+      ],
+      "total": 1998,
+      "address": {
+        "street": "3irejkn",
+        "city": "Kochi",
+        "state": "Kerala",
+        "pinCode": "2903984"
+      },
+      "status": "placed",
+      "createdAt": "2026-12-08T09:26:33.325Z",
+      "id": "nLAVVxeZgiY"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

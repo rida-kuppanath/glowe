@@ -9,6 +9,7 @@ import Cart from './pages/Cart'
 import Checkout from './pages/Checkout'
 import Orders from './pages/Orders'
 import Wishlist from './pages/Wishlist'
+import Profile from './pages/Profile'
 
 import MainLayout from './layouts/MainLayout'
 import ProtectedRoute from './routes/ProtectedRoute'
@@ -67,34 +68,12 @@ function App() {
             element={<MainLayout><Wishlist /></MainLayout>}
           /> 
 
-        <Route element={<ProtectedRoute/>}>
-           <Route
-            path="/cart"
-            element={
-              <MainLayout>
-                 <Cart/>
-              </MainLayout>
-            }
-          />
-
-          <Route
-            path="/checkout"
-            element={
-              <MainLayout>
-                <Checkout/>
-              </MainLayout>
-            }
-          />
-
-          <Route
-            path="/orders"
-            element={
-              <MainLayout>
-                <Orders/>
-              </MainLayout>
-            }
-          />
-        </Route>
+<Route element={<ProtectedRoute />}>
+  <Route path="/cart" element={<MainLayout><Cart /></MainLayout>} />
+  <Route path="/checkout" element={<MainLayout><Checkout /></MainLayout>} />
+  <Route path="/orders" element={<MainLayout><Orders /></MainLayout>} />
+  <Route path="/profile" element={<MainLayout><Profile /></MainLayout>} />
+</Route>
 
       </Routes>
     </BrowserRouter>

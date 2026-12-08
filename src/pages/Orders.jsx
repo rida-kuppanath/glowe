@@ -95,6 +95,14 @@ if (userOrders.length === 0) {
           </div>
         ))}
       </div>
+      <div className="mt-8 text-center">
+        <Link
+            to="/products"
+            className="inline-block rounded-md bg-[#292725] px-6 py-3 text-white transition hover:bg-[#8A7565]"
+        >
+            Shop More Products
+        </Link>
+      </div>
     </main>
   )
 }

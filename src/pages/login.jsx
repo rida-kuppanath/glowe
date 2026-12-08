@@ -3,6 +3,7 @@ import { useMutation } from '@tanstack/react-query'
 import { loginUser } from '../services/authService'
 import { useDispatch } from 'react-redux'
 import { setCredentials } from '../redux/authSlice'
+import { useNavigate } from 'react-router-dom'
 
 function Login() {
   const [showPassword, setShowPassword] = useState(false)
@@ -10,8 +11,16 @@ function Login() {
   const [password, setPassword] = useState('')
   const [error ,seterror]=useState('')
 
+  const navigate =useNavigate()
+
 const loginMutation = useMutation({
     mutationFn:loginUser,
+
+    onSuccess: (user) => {
+      localStorage.setItem('user', JSON.stringify(user))
+      dispatch(setCredentials(user))
+      navigate('/')
+    },
 })
 
 
