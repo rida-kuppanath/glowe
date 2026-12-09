@@ -4,6 +4,7 @@ import { loginUser } from '../services/authService'
 import { useDispatch } from 'react-redux'
 import { setCredentials } from '../redux/authSlice'
 import { useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 
 function Login() {
   const [showPassword, setShowPassword] = useState(false)
@@ -172,12 +173,12 @@ const dispatch=useDispatch()
 
         <p className="mt-8 text-center text-sm text-[#8A7565]">
           Don't have an account?{' '}
-          <a
-            href="/register"
+         <Link
+            to="/register"
             className="font-semibold text-[#292725] hover:underline"
           >
             Create Account
-          </a>
+          </Link>
         </p>
 
         <p className="mt-8 text-center text-xs tracking-wide text-[#A69A8F]">

@@ -1,14 +1,46 @@
 import {Link} from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
-import { addToWishlist, removeFromWishlist } from '../../redux/wishlistSlice'
+import { setWishlistItems } from '../../redux/wishlistSlice'
+import { useEffect } from 'react'
+import { useQuery, useMutation,useQueryClient } from '@tanstack/react-query'
+import { getWishlist,saveWishlist } from '../../services/wishlistService'
 
 function ProductCard({ product }) {
 
   const dispatch = useDispatch()
 
-const wishlistItems = useSelector(
-  (state) => state.wishlist.items
-)
+  const queryClient = useQueryClient()
+
+  const user = useSelector((state) => state.auth.user)
+
+  const { data: wishlist } = useQuery({
+    queryKey: ['wishlist', user?.id],
+    queryFn: () => getWishlist(user.id),
+    enabled: !!user?.id,
+  })
+
+  useEffect(() => {
+    if (wishlist) {
+      dispatch(setWishlistItems(wishlist.items || []))
+    }
+  }, [wishlist, dispatch])
+
+
+  const saveWishlistMutation = useMutation({
+  mutationFn: (updatedItems) =>
+    saveWishlist({
+      userId: user.id,
+      items: updatedItems,
+    }),
+
+  onSuccess: (data) => {
+    dispatch(setWishlistItems(data.items))
+    queryClient.setQueryData(['wishlist', user.id], data)
+  },
+})
+
+
+const wishlistItems = useSelector((state) => state.wishlist.items)
 
 const isWishlisted = wishlistItems.some(
   (item) => item.id === product.id
@@ -18,11 +50,17 @@ const handleWishlist = (e) => {
   e.preventDefault()
   e.stopPropagation()
 
+  let updatedItems
+
   if (isWishlisted) {
-    dispatch(removeFromWishlist(product.id))
+    updatedItems = wishlistItems.filter(
+      (item) => item.id !== product.id
+    )
   } else {
-    dispatch(addToWishlist(product))
+    updatedItems = [...wishlistItems, product]
   }
+
+  saveWishlistMutation.mutate(updatedItems)
 }
 
   return (
@@ -32,6 +70,7 @@ const handleWishlist = (e) => {
     >
       <button
         onClick={handleWishlist}
+        disabled={saveWishlistMutation.isPending}
         className="absolute right-3 top-3 rounded-full bg-white px-3 py-2 shadow-sm"
       >
         {isWishlisted ? 'Remove from Wishlist' : 'Add to Wishlist'}

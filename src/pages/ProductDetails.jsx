@@ -1,14 +1,21 @@
 import { useParams } from 'react-router-dom'
-import { useQuery } from '@tanstack/react-query'
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { getProduct } from '../services/productService'
-import { useDispatch } from 'react-redux'
-import { addToCart } from '../redux/cartSlice'
+import { useDispatch ,useSelector } from 'react-redux'
+import { setCartItems } from '../redux/cartSlice'
+import { getCart, saveCart } from '../services/cartService'
+import { useEffect } from 'react'
+
 
 function ProductDetails() {
   const { id } = useParams()
 
   const dispatch = useDispatch()
 
+  const queryClient = useQueryClient()
+
+const user = useSelector((state) => state.auth.user)
+const cartItems = useSelector((state) => state.cart.items)
 
   const {
     data: product,
@@ -22,9 +29,58 @@ function ProductDetails() {
 
 
 
+const { data: cart } = useQuery({
+  queryKey: ['cart', user?.id],
+  queryFn: () => getCart(user.id),
+  enabled: !!user?.id,
+})
+
+useEffect(() => {
+  if (cart) {
+    dispatch(setCartItems(cart.items || []))
+  }
+}, [cart, dispatch])
+
+
+const saveCartMutation = useMutation({
+  mutationFn: (updatedItems) =>
+    saveCart({
+      userId: user.id,
+      items: updatedItems,
+    }),
+
+  onSuccess: (data) => {
+    dispatch(setCartItems(data.items))
+    queryClient.setQueryData(['cart', user.id], data)
+  },
+})
+
+
+
 const handleAddToCart = () => {
-  dispatch(addToCart(product))
+  const existingItem = cartItems.find(
+    (item) => item.id === product.id
+  )
+
+  let updatedItems
+
+  if (existingItem) {
+    updatedItems = cartItems.map((item) =>
+      item.id === product.id
+        ? { ...item, quantity: item.quantity + 1 }
+        : item
+    )
+  } else {
+    updatedItems = [
+      ...cartItems,
+      { ...product, quantity: 1 },
+    ]
+  }
+
+  saveCartMutation.mutate(updatedItems)
 }
+
+
 
   if (isLoading) {
     return <p className="p-10 text-center">Loading product...</p>
@@ -114,6 +170,7 @@ const handleAddToCart = () => {
         </div>
         <button
         onClick={handleAddToCart}
+        disabled={product.stock === 0 || saveCartMutation.isPending}
         disabled={product.stock === 0}
         className="mt-8 w-full rounded-md bg-[#292725] py-3 text-white transition hover:bg-[#8A7565] disabled:cursor-not-allowed disabled:bg-gray-400"
         >

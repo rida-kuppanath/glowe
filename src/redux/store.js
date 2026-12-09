@@ -11,12 +11,3 @@ export const store=configureStore({
     },
 })
 
-store.subscribe(()=>{
-    const cartItems =store.getState().cart.items
-
-    localStorage.setItem('cart',JSON.stringify(cartItems))
-
-   const wishlistItems = store.getState().wishlist.items
-   
-   localStorage.setItem('wishlist', JSON.stringify(wishlistItems)) 
-})

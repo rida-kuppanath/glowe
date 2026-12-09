@@ -1,17 +1,97 @@
-
+import { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import {addToCart, decreaseQuantity,removeFromCart, clearCart} from '../redux/cartSlice'
+import { setCartItems } from '../redux/cartSlice'
 import { Link } from 'react-router-dom'
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
+import { getCart, saveCart } from '../services/cartService'
 
 function Cart() {
-  const cartItems = useSelector((state) => state.cart.items)
 
   const dispatch = useDispatch()
+  const queryClient=useQueryClient()
+
+  const cartItems = useSelector((state) => state.cart.items)
+  const user = useSelector((state)=>state.auth.user )
+
+
+  const { data , isLoading ,isError}=useQuery({
+    queryKey:['cart',user?.id],
+    queryFn:()=>getCart(user.id),
+    enabled: !!user?.id
+  })
+
+  useEffect(() => {
+    if (data) {
+      dispatch(setCartItems(data.items || []))
+    }
+  }, [data, dispatch])
+
+  const saveCartMutation = useMutation({
+    mutationFn: (items) =>
+      saveCart({ userId: user.id, items }),
+
+    onSuccess: (data) => {
+      dispatch(setCartItems(data.items))
+      queryClient.setQueryData(['cart', user.id], data)
+    },
+  })
+
+  const updateCart = (updatedItems) => {
+  saveCartMutation.mutate(updatedItems)
+}
+
+const handleDecrease = (id) => {
+  const updatedItems = cartItems
+    .map((item) =>
+      item.id === id
+        ? { ...item, quantity: item.quantity - 1 }
+        : item
+    )
+    .filter((item) => item.quantity > 0)
+
+  updateCart(updatedItems)
+}
+
+const handleIncrease = (item) => {
+  if (item.quantity >= item.stock) return
+
+  const updatedItems = cartItems.map((cartItem) =>
+    cartItem.id === item.id
+      ? { ...cartItem, quantity: cartItem.quantity + 1 }
+      : cartItem
+  )
+
+  updateCart(updatedItems)
+}
+
+const handleRemove = (id) => {
+  const updatedItems = cartItems.filter(
+    (item) => item.id !== id
+  )
+
+  updateCart(updatedItems)
+}
+
+const handleClear = () => {
+  updateCart([])
+}
+
+
 
   const totalPrice = cartItems.reduce(
     (total, item) => total + item.price * item.quantity,
     0
   )
+
+if (isLoading) {
+  return <p className="py-16 text-center">Loading your cart...</p>
+}
+
+if (isError) {
+  return <p className="py-16 text-center">Unable to load your cart.</p>
+}
+
+
 
   if (cartItems.length === 0) {
     return (
@@ -29,11 +109,18 @@ function Cart() {
       <h1 className="text-3xl font-semibold">Your Cart</h1>
 
       <button
-        onClick={() => dispatch(clearCart())}
+        onClick={handleClear}
+        disabled={saveCartMutation.isPending}
         className="mt-4 text-sm text-red-600 hover:text-red-800"
         >
         Clear Cart
         </button>
+
+        {saveCartMutation.isError && (
+          <p className="mt-3 text-red-600">
+            Could not save your cart. Please try again.
+          </p>
+        )}
 
       <div className="mt-8 space-y-6">
         {cartItems.map((item) => (
@@ -54,7 +141,8 @@ function Cart() {
               </p>
             <div className="mt-3 flex items-center gap-3">
             <button
-                onClick={() => dispatch(decreaseQuantity(item.id))}
+                onClick={()=>handleDecrease(item.id)}
+                disabled={saveCartMutation.isPending}
                 className="rounded border px-3 py-1"
             >
                 −
@@ -63,8 +151,11 @@ function Cart() {
             <span>{item.quantity}</span>
 
             <button
-                onClick={() => dispatch(addToCart(item))}
-                disabled={item.quantity >= item.stock}
+                onClick={() => handleIncrease(item)}
+                disabled={
+                  saveCartMutation.isPending ||
+                  item.quantity >= item.stock
+                }
                 className="rounded border px-3 py-1 disabled:cursor-not-allowed disabled:opacity-40"
             >
                 +
@@ -72,7 +163,8 @@ function Cart() {
             </div>
 
             <button
-            onClick={() => dispatch(removeFromCart(item.id))}
+            onClick={()=>handleRemove(item.id)}
+            disabled={saveCartMutation.isPending}
             className="mt-3 text-sm text-red-600 hover:text-red-800"
             >
             Remove

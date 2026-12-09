@@ -1,11 +1,14 @@
 import { useState } from "react";
 import { useSelector ,useDispatch} from "react-redux";
 import {Link, useNavigate} from 'react-router-dom'
-import { useMutation } from "@tanstack/react-query";
+import { useMutation , useQueryClient} from "@tanstack/react-query";
 import { createOrder } from "../services/orderService";
-import { clearCart } from "../redux/cartSlice";
+import { setCartItems } from "../redux/cartSlice";
+import { saveCart } from '../services/cartService'
 
 function Checkout(){
+
+    const queryClient = useQueryClient()
 
     const [address,setAddress]=useState({
         street:'',
@@ -24,9 +27,14 @@ function Checkout(){
     const orderMutation =useMutation({
         mutationFn:createOrder,
 
-        onSuccess:()=>{
-            dispatch(clearCart())
-            navigate('/orders')
+        onSuccess: async () => {
+        await saveCart({
+            userId: user.id,
+            items: [],
+        })
+
+        dispatch(setCartItems([]))
+        navigate('/orders')
         },
 
         onError:()=>{

@@ -18,55 +18,12 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route
-          path="/"
-          element={
-            <MainLayout>
-              <Home />
-            </MainLayout>
-          }
-        />
-
-        <Route
-          path="/login"
-          element={
-            <MainLayout>
-              <Login />
-            </MainLayout>
-          }
-        />
-
-        <Route
-          path="/register"
-          element={
-            <MainLayout>
-              <Register />
-            </MainLayout>
-          }
-        />
-
-          <Route 
-            path='/products'
-            element={
-            <MainLayout>
-            <Products />
-            </MainLayout>
-          }
-          />
-
-         <Route
-          path="/products/:id"
-          element={
-              <MainLayout>
-               <ProductDetails />
-              </MainLayout>
-          }
-          /> 
-
-         <Route
-            path="/wishlist"
-            element={<MainLayout><Wishlist /></MainLayout>}
-          /> 
+  <Route path="/" element={<MainLayout><Home /></MainLayout>}/>
+  <Route path="/login" element={<MainLayout><Login /></MainLayout>}/>
+  <Route path="/register" element={<MainLayout><Register /></MainLayout>}/>
+  <Route path='/products' element={<MainLayout><Products /></MainLayout>}/>
+  <Route path="/products/:id" element={<MainLayout><ProductDetails /></MainLayout>}/> 
+  <Route path="/wishlist" element={<MainLayout><Wishlist /></MainLayout>}/> 
 
 <Route element={<ProtectedRoute />}>
   <Route path="/cart" element={<MainLayout><Cart /></MainLayout>} />
