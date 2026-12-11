@@ -41,20 +41,10 @@ const dispatch=useDispatch()
         seterror('Please enter a valid email address')
         return 
     }
-    try{
-        const user=await loginMutation.mutateAsync({
-            email,
-            password,
-        })
-
-        localStorage.setItem('user',JSON.stringify(user))
-
-        dispatch(setCredentials(user))
-
-        console.log('login successful:',user);
-        
-    }catch(error){
-        seterror(error.message)
+    try {
+      await loginMutation.mutateAsync({ email, password })
+    } catch (error) {
+      seterror(error.message)
     }
     
   }

@@ -757,6 +757,18 @@
       "email": "demo@gmail.com",
       "password": "demo123",
       "id": "QgyfwSmgTUM"
+    },
+    {
+      "name": "demo",
+      "email": "demo123@glowe.com",
+      "password": "ddemo123",
+      "id": "4WIyiea93qE"
+    },
+    {
+      "name": "salih",
+      "email": "salih@gmail.com",
+      "password": "12345678",
+      "id": "ds1IPw-EYRE"
     }
   ],
   "orders": [
@@ -1098,11 +1110,188 @@
       "status": "placed",
       "createdAt": "2026-12-08T09:26:33.325Z",
       "id": "nLAVVxeZgiY"
-    }
-  ],
-  "carts": [
+    },
     {
-      "id": "u1",
+      "userId": "u1",
+      "items": [
+        {
+          "id": "p2",
+          "name": "Clear Balance Gel Cleanser",
+          "category": "Cleanser",
+          "price": 449,
+          "originalPrice": 549,
+          "images": [
+            "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700"
+          ],
+          "description": "A refreshing gel cleanser designed for oily and combination skin.",
+          "ingredients": [
+            "Salicylic Acid",
+            "Green Tea",
+            "Niacinamide"
+          ],
+          "benefits": [
+            "Removes excess oil",
+            "Unclogs pores",
+            "Refreshes skin"
+          ],
+          "skinTypes": [
+            "Oily",
+            "Combination"
+          ],
+          "concerns": [
+            "Acne",
+            "Excess Oil"
+          ],
+          "size": "120ml",
+          "stock": 28,
+          "rating": 4.6,
+          "reviewCount": 89,
+          "featured": true,
+          "isNew": false,
+          "howToUse": "Apply to wet skin, gently massage and rinse.",
+          "quantity": 1
+        },
+        {
+          "id": "p6",
+          "name": "Daily Barrier Moisturizer",
+          "category": "Moisturizer",
+          "price": 699,
+          "originalPrice": 849,
+          "images": [
+            "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=700"
+          ],
+          "description": "A nourishing daily moisturizer that supports the skin barrier.",
+          "ingredients": [
+            "Ceramides",
+            "Shea Butter",
+            "Squalane"
+          ],
+          "benefits": [
+            "Barrier support",
+            "Long-lasting moisture",
+            "Softness"
+          ],
+          "skinTypes": [
+            "Dry",
+            "Normal",
+            "Sensitive"
+          ],
+          "concerns": [
+            "Dryness",
+            "Damaged Barrier"
+          ],
+          "size": "50g",
+          "stock": 30,
+          "rating": 4.8,
+          "reviewCount": 178,
+          "featured": true,
+          "isNew": false,
+          "howToUse": "Apply evenly to face and neck after serum.",
+          "quantity": 1
+        }
+      ],
+      "total": 1148,
+      "address": {
+        "street": "yuhjik",
+        "city": "yhjkm",
+        "state": "uhijkm",
+        "pinCode": "678909"
+      },
+      "status": "placed",
+      "createdAt": "2026-12-09T12:56:13.676Z",
+      "id": "4n6yZTgX760"
+    },
+    {
+      "userId": "u1",
+      "items": [
+        {
+          "id": "p2",
+          "name": "Clear Balance Gel Cleanser",
+          "category": "Cleanser",
+          "price": 449,
+          "originalPrice": 549,
+          "images": [
+            "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700"
+          ],
+          "description": "A refreshing gel cleanser designed for oily and combination skin.",
+          "ingredients": [
+            "Salicylic Acid",
+            "Green Tea",
+            "Niacinamide"
+          ],
+          "benefits": [
+            "Removes excess oil",
+            "Unclogs pores",
+            "Refreshes skin"
+          ],
+          "skinTypes": [
+            "Oily",
+            "Combination"
+          ],
+          "concerns": [
+            "Acne",
+            "Excess Oil"
+          ],
+          "size": "120ml",
+          "stock": 28,
+          "rating": 4.6,
+          "reviewCount": 89,
+          "featured": true,
+          "isNew": false,
+          "howToUse": "Apply to wet skin, gently massage and rinse.",
+          "quantity": 1
+        },
+        {
+          "id": "p6",
+          "name": "Daily Barrier Moisturizer",
+          "category": "Moisturizer",
+          "price": 699,
+          "originalPrice": 849,
+          "images": [
+            "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=700"
+          ],
+          "description": "A nourishing daily moisturizer that supports the skin barrier.",
+          "ingredients": [
+            "Ceramides",
+            "Shea Butter",
+            "Squalane"
+          ],
+          "benefits": [
+            "Barrier support",
+            "Long-lasting moisture",
+            "Softness"
+          ],
+          "skinTypes": [
+            "Dry",
+            "Normal",
+            "Sensitive"
+          ],
+          "concerns": [
+            "Dryness",
+            "Damaged Barrier"
+          ],
+          "size": "50g",
+          "stock": 30,
+          "rating": 4.8,
+          "reviewCount": 178,
+          "featured": true,
+          "isNew": false,
+          "howToUse": "Apply evenly to face and neck after serum.",
+          "quantity": 1
+        }
+      ],
+      "total": 1148,
+      "address": {
+        "street": "yuhjik",
+        "city": "yhjkm",
+        "state": "uhijkm",
+        "pinCode": "678909"
+      },
+      "status": "placed",
+      "createdAt": "2026-12-09T12:56:46.875Z",
+      "id": "6dGXRM2GJ1M"
+    },
+    {
       "userId": "u1",
       "items": [
         {
@@ -1178,7 +1367,7 @@
           "featured": true,
           "isNew": false,
           "howToUse": "Massage onto damp skin and rinse with lukewarm water.",
-          "quantity": 1
+          "quantity": 2
         },
         {
           "id": "p4",
@@ -1215,7 +1404,157 @@
           "featured": true,
           "isNew": false,
           "howToUse": "Apply 2-3 drops after cleansing.",
-          "quantity": 2
+          "quantity": 5
+        }
+      ],
+      "total": 5292,
+      "address": {
+        "street": "iojrldk",
+        "city": "903eowla",
+        "state": "wisdkla",
+        "pinCode": "329058"
+      },
+      "status": "placed",
+      "createdAt": "2026-12-11T05:01:19.006Z",
+      "id": "eURhLO1yRUg"
+    },
+    {
+      "userId": "u1",
+      "items": [
+        {
+          "id": "p2",
+          "name": "Clear Balance Gel Cleanser",
+          "category": "Cleanser",
+          "price": 449,
+          "originalPrice": 549,
+          "images": [
+            "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700"
+          ],
+          "description": "A refreshing gel cleanser designed for oily and combination skin.",
+          "ingredients": [
+            "Salicylic Acid",
+            "Green Tea",
+            "Niacinamide"
+          ],
+          "benefits": [
+            "Removes excess oil",
+            "Unclogs pores",
+            "Refreshes skin"
+          ],
+          "skinTypes": [
+            "Oily",
+            "Combination"
+          ],
+          "concerns": [
+            "Acne",
+            "Excess Oil"
+          ],
+          "size": "120ml",
+          "stock": 28,
+          "rating": 4.6,
+          "reviewCount": 89,
+          "featured": true,
+          "isNew": false,
+          "howToUse": "Apply to wet skin, gently massage and rinse.",
+          "quantity": 1
+        }
+      ],
+      "total": 449,
+      "address": {
+        "street": "3irejkn",
+        "city": "yhjkm",
+        "state": "uhijkm",
+        "pinCode": "477483"
+      },
+      "status": "placed",
+      "createdAt": "2026-12-11T05:46:30.558Z",
+      "id": "tR3FrEJYX1s"
+    }
+  ],
+  "carts": [
+    {
+      "id": "u1",
+      "userId": "u1",
+      "items": []
+    },
+    {
+      "id": "aZr9TnsN5AI",
+      "userId": "ds1IPw-EYRE",
+      "items": [
+        {
+          "id": "p2",
+          "name": "Clear Balance Gel Cleanser",
+          "category": "Cleanser",
+          "price": 449,
+          "originalPrice": 549,
+          "images": [
+            "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700"
+          ],
+          "description": "A refreshing gel cleanser designed for oily and combination skin.",
+          "ingredients": [
+            "Salicylic Acid",
+            "Green Tea",
+            "Niacinamide"
+          ],
+          "benefits": [
+            "Removes excess oil",
+            "Unclogs pores",
+            "Refreshes skin"
+          ],
+          "skinTypes": [
+            "Oily",
+            "Combination"
+          ],
+          "concerns": [
+            "Acne",
+            "Excess Oil"
+          ],
+          "size": "120ml",
+          "stock": 28,
+          "rating": 4.6,
+          "reviewCount": 89,
+          "featured": true,
+          "isNew": false,
+          "howToUse": "Apply to wet skin, gently massage and rinse.",
+          "quantity": 1
+        },
+        {
+          "id": "p6",
+          "name": "Daily Barrier Moisturizer",
+          "category": "Moisturizer",
+          "price": 699,
+          "originalPrice": 849,
+          "images": [
+            "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=700"
+          ],
+          "description": "A nourishing daily moisturizer that supports the skin barrier.",
+          "ingredients": [
+            "Ceramides",
+            "Shea Butter",
+            "Squalane"
+          ],
+          "benefits": [
+            "Barrier support",
+            "Long-lasting moisture",
+            "Softness"
+          ],
+          "skinTypes": [
+            "Dry",
+            "Normal",
+            "Sensitive"
+          ],
+          "concerns": [
+            "Dryness",
+            "Damaged Barrier"
+          ],
+          "size": "50g",
+          "stock": 30,
+          "rating": 4.8,
+          "reviewCount": 178,
+          "featured": true,
+          "isNew": false,
+          "howToUse": "Apply evenly to face and neck after serum.",
+          "quantity": 1
         }
       ]
     }
@@ -1225,43 +1564,6 @@
       "id": "u1",
       "userId": "u1",
       "items": [
-        {
-          "id": "p1",
-          "name": "Gentle Cloud Cleanser",
-          "category": "Cleanser",
-          "price": 549,
-          "originalPrice": 699,
-          "images": [
-            "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=700"
-          ],
-          "description": "A gentle daily cleanser that removes impurities without stripping the skin.",
-          "ingredients": [
-            "Ceramides",
-            "Glycerin",
-            "Aloe Vera"
-          ],
-          "benefits": [
-            "Gentle cleansing",
-            "Hydration",
-            "Skin barrier support"
-          ],
-          "skinTypes": [
-            "Dry",
-            "Sensitive",
-            "Normal"
-          ],
-          "concerns": [
-            "Dryness",
-            "Sensitivity"
-          ],
-          "size": "150ml",
-          "stock": 35,
-          "rating": 4.8,
-          "reviewCount": 124,
-          "featured": true,
-          "isNew": false,
-          "howToUse": "Massage onto damp skin and rinse with lukewarm water."
-        },
         {
           "id": "p8",
           "name": "Overnight Repair Cream",
@@ -1334,8 +1636,55 @@
           "featured": false,
           "isNew": true,
           "howToUse": "Apply a small amount after cleansing and serum."
+        },
+        {
+          "id": "p1",
+          "name": "Gentle Cloud Cleanser",
+          "category": "Cleanser",
+          "price": 549,
+          "originalPrice": 699,
+          "images": [
+            "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=700"
+          ],
+          "description": "A gentle daily cleanser that removes impurities without stripping the skin.",
+          "ingredients": [
+            "Ceramides",
+            "Glycerin",
+            "Aloe Vera"
+          ],
+          "benefits": [
+            "Gentle cleansing",
+            "Hydration",
+            "Skin barrier support"
+          ],
+          "skinTypes": [
+            "Dry",
+            "Sensitive",
+            "Normal"
+          ],
+          "concerns": [
+            "Dryness",
+            "Sensitivity"
+          ],
+          "size": "150ml",
+          "stock": 35,
+          "rating": 4.8,
+          "reviewCount": 124,
+          "featured": true,
+          "isNew": false,
+          "howToUse": "Massage onto damp skin and rinse with lukewarm water."
         }
       ]
+    },
+    {
+      "id": "fJ0zxWZ2UHA",
+      "userId": "4WIyiea93qE",
+      "items": []
+    },
+    {
+      "id": "_3K_Nakh7yg",
+      "userId": "ds1IPw-EYRE",
+      "items": []
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

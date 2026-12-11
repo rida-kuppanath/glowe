@@ -20,6 +20,8 @@ function Checkout(){
     const [error , setError]=useState('')
 
     const cartItems = useSelector((state)=>state.cart.items)
+    const user = useSelector((state)=>state.auth.user)
+
 
     const dispatch=useDispatch()
     const navigate=useNavigate()
@@ -55,7 +57,7 @@ function Checkout(){
         setError('')
 
         const orderData ={
-            userId :'u1',
+            userId :user.id,
             items: cartItems,
             total:totalPrice,
             address:address,

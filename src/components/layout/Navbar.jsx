@@ -100,13 +100,6 @@ function Navbar() {
                   >
                     My Orders
                   </Link>
-
-                  <button
-                    onClick={handleLogout}
-                    className="block w-full px-4 py-2 text-left text-sm hover:bg-[#F8F5F0]"
-                  >
-                    Logout
-                  </button>
                 </div>
               )}
             </div>
