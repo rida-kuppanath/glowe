@@ -23,62 +23,154 @@ function Home() {
   return (
     <main className="bg-[#F8F5F0]">
 
-      <section className="grid items-center gap-10 px-6 py-16 md:grid-cols-2 md:px-16 md:py-24">
-        <div>
-          <p className="mb-4 text-sm uppercase tracking-[0.3em] text-[#8A7565]">
-            Skincare, Naturally
-          </p>
 
-          <h1 className="text-4xl font-semibold leading-tight text-[#292725] md:text-6xl">
-            Reveal Your
-            <br />
-            Natural Glow.
-          </h1>
 
-          <p className="mt-6 max-w-md leading-7 text-[#8A7565]">
-            Thoughtfully crafted skincare essentials that nourish
-            your skin and celebrate your natural beauty.
-          </p>
-
-          <Link
-            to="/products"
-            className="mt-8 inline-block bg-[#292725] px-8 py-3 text-sm text-white transition hover:bg-[#8A7565]"
-          >
-            Explore Collection
-          </Link>
-        </div>
-
-        <div className="flex justify-center">
+      <section className="bg-[#F8F5F0]">
+        {/* Desktop Hero */}
+        <div className="relative hidden overflow-hidden md:block">
           <img
-            src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=900"
-            alt="Skincare products"
-            className="h-[350px] w-full max-w-lg rounded-sm object-cover md:h-[480px]"
+            src="/public/images/glowe-hero.png"
+            alt="GLOWÉ luxury skincare collection"
+            className="h-[560px] w-full object-cover object-center scale-x-[1.12] origin-left lg:h-[650px]"
           />
-        </div>
-      </section>
 
-      <section className="bg-white px-6 py-16 md:px-16">
-        <div className="text-center">
-          <p className="text-sm uppercase tracking-[0.25em] text-[#8A7565]">
-            Find Your Essentials
-          </p>
-          <h2 className="mt-3 text-3xl font-semibold">
-            Shop by Category
-          </h2>
+          {/* Soft overlay for readable text */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#F8F5F0]/80 via-[#F8F5F0]/30 to-transparent" />
+
+          {/* Hero Content */}
+          <div className="absolute inset-y-0 left-0 flex items-center px-10 lg:px-20">
+            <div className="max-w-sm">
+              <p className="mb-6 text-xs font-medium uppercase tracking-[0.35em] text-[#8A7565]">
+                THE GLOWÉ SKINCARE COLLECTION
+              </p>
+
+              <h1 className="font-serif text-5xl leading-tight text-[#292725] lg:text-6xl">
+                A Ritual of
+                <br />
+                <span className="italic text-[#8A7565]">
+                  Pure Radiance.
+                </span>
+              </h1>
+
+              <p className="mt-6 max-w-xs text-sm leading-7 text-[#655B53]">
+                Thoughtfully crafted essentials for skin
+                that feels nourished, balanced and beautiful.
+              </p>
+
+              <Link
+                to="/products"
+                className="mt-8 inline-block bg-[#292725] px-9 py-4 text-xs tracking-[0.2em] text-white transition duration-300 hover:bg-[#8A7565]"
+              >
+                SHOP THE COLLECTION
+              </Link>
+            </div>
+          </div>
         </div>
 
-        <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
-          {categories.map((category) => (
+        {/* Mobile Hero */}
+        <div className="md:hidden">
+          <img
+            src="/images/glowe-hero.webp"
+            alt="GLOWÉ luxury skincare collection"
+            className="h-[300px] w-full object-cover object-left"
+          />
+
+          <div className="px-6 py-12 text-center">
+            <p className="text-[10px] uppercase tracking-[0.3em] text-[#8A7565]">
+              THE GLOWÉ SKINCARE COLLECTION
+            </p>
+
+            <h1 className="mt-5 font-serif text-4xl leading-tight text-[#292725]">
+              A Ritual of
+              <br />
+              <span className="italic text-[#8A7565]">
+                Pure Radiance.
+              </span>
+            </h1>
+
+            <p className="mx-auto mt-5 max-w-sm text-sm leading-7 text-[#655B53]">
+              Thoughtfully crafted essentials for skin
+              that feels nourished, balanced and beautiful.
+            </p>
+
             <Link
-              key={category}
-              to={`/products?category=${encodeURIComponent(category)}`}
-              className="border border-[#E8DFD5] px-4 py-10 text-center text-lg transition hover:bg-[#F8F5F0]"
+              to="/products"
+              className="mt-7 inline-block bg-[#292725] px-8 py-4 text-xs tracking-[0.2em] text-white"
             >
-              {category}
+              SHOP THE COLLECTION
             </Link>
-          ))}
+          </div>
         </div>
       </section>
+
+
+
+
+<section className="bg-[#F8F5F0] px-6 py-20 md:px-16 lg:py-24">
+  <div className="mx-auto max-w-7xl">
+
+    <div className="mb-12 text-center">
+      <p className="text-xs uppercase tracking-[0.3em] text-[#8A7565]">
+        YOUR DAILY ESSENTIALS
+      </p>
+
+      <h2 className="mt-4 font-serif text-4xl text-[#292725] md:text-5xl">
+        Find Your Ritual
+      </h2>
+
+      <p className="mx-auto mt-4 max-w-md text-sm leading-7 text-[#8A7565]">
+        Discover the essentials that make your everyday
+        skincare routine a little more special.
+      </p>
+    </div>
+
+    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+
+      {categories.map((category, index) => {
+        const categoryImages = [
+          "/public/images/Clear Balance Gel Cleanser.png",
+          "/public/images/Hyaluronic Dew Serum .png",
+          "/public/images/Water Cream Moisturizer.png",
+          "/public/images/Matte Finish Sunscreen SPF 50.png",
+        ]
+
+        return (
+          <Link
+            key={category}
+            to={`/products?category=${encodeURIComponent(category)}`}
+            className="group relative block h-[340px] overflow-hidden bg-[#E8DFD5]"
+          >
+            <img
+              src={categoryImages[index]}
+              alt={category}
+              className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
+            />
+
+            <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/5 to-transparent" />
+
+            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6">
+              <div>
+                <p className="mb-2 text-[10px] uppercase tracking-[0.25em] text-white/75">
+                  0{index + 1} / GLOWÉ
+                </p>
+
+                <h3 className="font-serif text-2xl text-white">
+                  {category}
+                </h3>
+              </div>
+
+              <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/70 text-white transition duration-300 group-hover:bg-white group-hover:text-[#292725]">
+                ↗
+              </span>
+            </div>
+          </Link>
+        )
+      })}
+
+    </div>
+  </div>
+</section>
+
 
     
       <section className="px-6 py-16 md:px-16">

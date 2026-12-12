@@ -1,6 +1,6 @@
-import { useState } from "react"
-import { useQuery } from "@tanstack/react-query"
-import { getProducts } from "../services/productService"
+import { useState ,useRef, useEffect } from "react"
+import { useInfiniteQuery  } from "@tanstack/react-query"
+import { getProductsPage } from "../services/productService"
 import ProductCard from "../components/product/ProductCard"
 import { useSearchParams } from 'react-router-dom'
 
@@ -13,18 +13,52 @@ function Products() {
 
   const [sort,setSort]= useState("")
 
-  const [currentPage, setCurrentPage] = useState(1)
-  const productsPerPage = 8
+
+  const observerRef = useRef(null)
 
 const {
-    data:products,
-    isLoading,
-    isError,
-    error,
-}=useQuery({
-    queryKey:['products'],
-    queryFn:getProducts,
+  data,
+  fetchNextPage,
+  hasNextPage,
+  isFetchingNextPage,
+  isLoading,
+  isError,
+  error,
+} = useInfiniteQuery({
+  queryKey: ['products', 'infinite'],
+  queryFn: ({ pageParam }) => getProductsPage(pageParam),
+  initialPageParam: 1,
+  getNextPageParam: (lastPage) => lastPage.next ?? undefined,
 })
+
+const products = data?.pages.flatMap(
+  (page) => page.data
+) || []
+
+useEffect(() => {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const target = entries[0]
+
+      if (
+        target.isIntersecting &&
+        hasNextPage &&
+        !isFetchingNextPage
+      ) {
+        fetchNextPage()
+      }
+    },
+    {
+      threshold: 0.5,
+    }
+  )
+
+  if (observerRef.current) {
+    observer.observe(observerRef.current)
+  }
+
+  return () => observer.disconnect()
+}, [hasNextPage, isFetchingNextPage, fetchNextPage])
 
 const filteredProducts = products?.filter((product) => {
   const matchesSearch = product.name
@@ -49,14 +83,6 @@ const sortedProducts = [...filteredProducts].sort((a, b) => {
   return 0
 })
 
-const totalPages = Math.ceil(sortedProducts.length / productsPerPage)
-
-const startIndex = (currentPage - 1) * productsPerPage
-
-const currentProducts = sortedProducts.slice(
-  startIndex,
-  startIndex + productsPerPage
-)
 
 if(isLoading){
     return <p className="p-10 text-center">Loading Products...</p>
@@ -84,7 +110,6 @@ if (isError) {
         value={search}
         onChange={(e) => {
             setSearch(e.target.value)
-            setCurrentPage(1)
           }}
         className="mt-6 w-full max-w-md rounded-md border border-[#D8CFC5] bg-white px-4 py-3 outline-none focus:border-[#8A7565]"
       />
@@ -92,11 +117,10 @@ if (isError) {
         value={category}
         onChange={(e) => {
               setSearchParams(
-                e.target.value === 'ALL'
+                e.target.value === 'All'
                   ? {}
                   : { category: e.target.value }
               )
-            setCurrentPage(1)
           }}
         className="mt-4 w-full max-w-md rounded-md border border-[#D8CFC5] bg-white px-4 py-3"
       >
@@ -120,7 +144,6 @@ if (isError) {
         value={sort}
         onChange={(e) => {
             setSort(e.target.value)
-            setCurrentPage(1)
           }}
         className="mt-4 w-full max-w-md rounded-md border border-[#D8CFC5] bg-white px-4 py-3"
       >
@@ -129,34 +152,26 @@ if (isError) {
         <option value="high-to-low">Price: High to Low</option>
       </select>
 
-     <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {currentProducts.map((product) => (
+        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {sortedProducts.map((product) => (
             <ProductCard key={product.id} product={product} />
-        ))}
-    </div>
-        {totalPages > 1 && (
-          <div className="mt-10 flex items-center justify-center gap-4">
-            <button
-              onClick={() => setCurrentPage((prev) => prev - 1)}
-              disabled={currentPage === 1}
-              className="rounded-md border px-5 py-2 disabled:opacity-40"
-            >
-              Previous
-            </button>
+          ))}
+        </div>
 
-            <span>
-              Page {currentPage} of {totalPages}
-            </span>
+       
+        <div ref={observerRef} className="h-10" />
 
-            <button
-              onClick={() => setCurrentPage((prev) => prev + 1)}
-              disabled={currentPage === totalPages}
-              className="rounded-md border px-5 py-2 disabled:opacity-40"
-            >
-              Next
-            </button>
-          </div>
-        )}    
+        {isFetchingNextPage && (
+          <p className="py-6 text-center text-[#8A7565]">
+            Loading more products...
+          </p>
+        )}
+
+        {!hasNextPage && products.length > 0 && (
+          <p className="py-6 text-center text-[#8A7565]">
+            You've explored all our products.
+          </p>
+        )}   
     </main>
   )
 }

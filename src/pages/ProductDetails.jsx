@@ -101,11 +101,11 @@ const handleAddToCart = () => {
     <div className="grid grid-cols-1 gap-10 md:grid-cols-2">
 
      
-      <div className="overflow-hidden rounded-lg bg-[#F0EBE4]">
+      <div className="w-full overflow-hidden rounded-lg bg-[#F0EBE4]">
         <img
           src={product.images[0]}
           alt={product.name}
-          className="h-full w-full object-cover"
+          className="aspect-[4/5] w-full object-cover object-center"
         />
       </div>
 

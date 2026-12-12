@@ -7,7 +7,7 @@
       "price": 549,
       "originalPrice": 699,
       "images": [
-        "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=700"
+        "/public/images/gentle-cloud-cleanser.png"
       ],
       "description": "A gentle daily cleanser that removes impurities without stripping the skin.",
       "ingredients": [
@@ -44,7 +44,7 @@
       "price": 449,
       "originalPrice": 549,
       "images": [
-        "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700"
+        "/public/images/Clear Balance Gel Cleanser.png"
       ],
       "description": "A refreshing gel cleanser designed for oily and combination skin.",
       "ingredients": [
@@ -80,7 +80,7 @@
       "price": 899,
       "originalPrice": 1099,
       "images": [
-        "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=700"
+        "/public/images/Vitamin C Glow Serum.png"
       ],
       "description": "A brightening serum formulated to improve the appearance of dull skin.",
       "ingredients": [
@@ -117,7 +117,7 @@
       "price": 749,
       "originalPrice": 899,
       "images": [
-        "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=700"
+        "/public/images/Niacinamide Pore Serum.png"
       ],
       "description": "A lightweight serum for improving the appearance of pores and uneven skin tone.",
       "ingredients": [
@@ -153,7 +153,7 @@
       "price": 799,
       "originalPrice": 999,
       "images": [
-        "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=700"
+        "/public/images/Hyaluronic Dew Serum .png"
       ],
       "description": "A moisture-rich serum that helps skin feel plump and hydrated.",
       "ingredients": [
@@ -190,7 +190,7 @@
       "price": 699,
       "originalPrice": 849,
       "images": [
-        "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=700"
+        "/public/images/Daily Barrier Moisturizer.png"
       ],
       "description": "A nourishing daily moisturizer that supports the skin barrier.",
       "ingredients": [
@@ -227,7 +227,7 @@
       "price": 649,
       "originalPrice": 799,
       "images": [
-        "https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=700"
+        "/public/images/Water Cream Moisturizer.png"
       ],
       "description": "A lightweight water-based moisturizer with a fresh finish.",
       "ingredients": [
@@ -264,7 +264,7 @@
       "price": 999,
       "originalPrice": 1199,
       "images": [
-        "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700"
+        "/public/images/Overnight Repair Cream.png"
       ],
       "description": "A rich night cream designed to nourish skin while you sleep.",
       "ingredients": [
@@ -300,7 +300,7 @@
       "price": 799,
       "originalPrice": 949,
       "images": [
-        "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=700"
+        "/public/images/Daily Shield Sunscreen SPF 50.png"
       ],
       "description": "A daily broad-spectrum SPF 50 sunscreen for everyday sun protection.",
       "ingredients": [
@@ -335,7 +335,7 @@
       "price": 849,
       "originalPrice": 999,
       "images": [
-        "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=700"
+        "/public/images/Matte Finish Sunscreen SPF 50.png"
       ],
       "description": "A lightweight sunscreen designed for a comfortable matte finish.",
       "ingredients": [
@@ -371,7 +371,7 @@
       "price": 499,
       "originalPrice": 599,
       "images": [
-        "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=700"
+        "/public/images/Rose Water Hydrating Toner.png"
       ],
       "description": "A refreshing toner that helps hydrate and refresh the skin.",
       "ingredients": [
@@ -408,7 +408,7 @@
       "price": 599,
       "originalPrice": 749,
       "images": [
-        "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=700"
+        "/public/images/Pore Refining Toner.png"
       ],
       "description": "A balancing toner for oily skin and the appearance of enlarged pores.",
       "ingredients": [
@@ -444,7 +444,7 @@
       "price": 549,
       "originalPrice": 649,
       "images": [
-        "https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=700"
+        "/public/images/Calming Oat Face Mask.png"
       ],
       "description": "A comforting wash-off mask for skin that needs extra care.",
       "ingredients": [
@@ -481,7 +481,7 @@
       "price": 599,
       "originalPrice": 749,
       "images": [
-        "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700"
+        "/public/images/Glow Clay Purifying Mask.png"
       ],
       "description": "A clay mask that helps absorb excess oil and refresh the skin.",
       "ingredients": [
@@ -517,7 +517,7 @@
       "price": 299,
       "originalPrice": 399,
       "images": [
-        "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=700"
+        "/public/images/Nourishing Lip Treatment.png"
       ],
       "description": "A nourishing lip treatment for soft, comfortable lips.",
       "ingredients": [
@@ -551,7 +551,7 @@
       "price": 399,
       "originalPrice": 499,
       "images": [
-        "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=700"
+        "/public/images/Overnight Lip Mask.png"
       ],
       "description": "A rich overnight lip mask for extra nourishment.",
       "ingredients": [
@@ -585,7 +585,7 @@
       "price": 599,
       "originalPrice": 699,
       "images": [
-        "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=700"
+        "/public/images/Silky Body Lotion.png"
       ],
       "description": "A lightweight body lotion for everyday skin hydration.",
       "ingredients": [
@@ -621,7 +621,7 @@
       "price": 699,
       "originalPrice": 849,
       "images": [
-        "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700"
+        "/public/images/Vanilla Body Butter.png"
       ],
       "description": "A rich body butter that helps nourish dry skin.",
       "ingredients": [
@@ -657,7 +657,7 @@
       "price": 1099,
       "originalPrice": 1299,
       "images": [
-        "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=700"
+        "/public/images/Peptide Firming Serum.png"
       ],
       "description": "A peptide serum designed to improve the appearance of fine lines.",
       "ingredients": [
@@ -694,7 +694,7 @@
       "price": 399,
       "originalPrice": 499,
       "images": [
-        "https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=700"
+        "/public/images/Soothing Aloe Gel.png"
       ],
       "description": "A lightweight aloe gel for refreshing and hydrating the skin.",
       "ingredients": [
@@ -1469,6 +1469,59 @@
       "status": "placed",
       "createdAt": "2026-12-11T05:46:30.558Z",
       "id": "tR3FrEJYX1s"
+    },
+    {
+      "userId": "u1",
+      "items": [
+        {
+          "id": "p3",
+          "name": "Vitamin C Glow Serum",
+          "category": "Serum",
+          "price": 899,
+          "originalPrice": 1099,
+          "images": [
+            "/public/images/Vitamin C Glow Serum.png"
+          ],
+          "description": "A brightening serum formulated to improve the appearance of dull skin.",
+          "ingredients": [
+            "Vitamin C",
+            "Hyaluronic Acid",
+            "Vitamin E"
+          ],
+          "benefits": [
+            "Brighter appearance",
+            "Antioxidant support",
+            "Hydration"
+          ],
+          "skinTypes": [
+            "Normal",
+            "Combination",
+            "Dry"
+          ],
+          "concerns": [
+            "Dullness",
+            "Dark Spots"
+          ],
+          "size": "30ml",
+          "stock": 20,
+          "rating": 4.9,
+          "reviewCount": 210,
+          "featured": true,
+          "isNew": true,
+          "howToUse": "Apply a few drops to clean skin in the morning.",
+          "quantity": 1
+        }
+      ],
+      "total": 899,
+      "address": {
+        "street": "Demo Street",
+        "city": "owepkls,",
+        "state": "Kerala",
+        "pinCode": "4567890"
+      },
+      "status": "placed",
+      "createdAt": "2026-12-12T07:06:04.351Z",
+      "id": "hUk7obaNFJg"
     }
   ],
   "carts": [
@@ -1563,118 +1616,7 @@
     {
       "id": "u1",
       "userId": "u1",
-      "items": [
-        {
-          "id": "p8",
-          "name": "Overnight Repair Cream",
-          "category": "Moisturizer",
-          "price": 999,
-          "originalPrice": 1199,
-          "images": [
-            "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700"
-          ],
-          "description": "A rich night cream designed to nourish skin while you sleep.",
-          "ingredients": [
-            "Peptides",
-            "Ceramides",
-            "Squalane"
-          ],
-          "benefits": [
-            "Nourishment",
-            "Moisture retention",
-            "Softer skin"
-          ],
-          "skinTypes": [
-            "Dry",
-            "Normal"
-          ],
-          "concerns": [
-            "Dryness",
-            "Fine Lines"
-          ],
-          "size": "50g",
-          "stock": 15,
-          "rating": 4.9,
-          "reviewCount": 87,
-          "featured": false,
-          "isNew": false,
-          "howToUse": "Apply as the final step of your evening routine."
-        },
-        {
-          "id": "p7",
-          "name": "Water Cream Moisturizer",
-          "category": "Moisturizer",
-          "price": 649,
-          "originalPrice": 799,
-          "images": [
-            "https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=700"
-          ],
-          "description": "A lightweight water-based moisturizer with a fresh finish.",
-          "ingredients": [
-            "Hyaluronic Acid",
-            "Aloe Vera",
-            "Green Tea"
-          ],
-          "benefits": [
-            "Lightweight hydration",
-            "Non-greasy feel",
-            "Fresh finish"
-          ],
-          "skinTypes": [
-            "Oily",
-            "Combination",
-            "Normal"
-          ],
-          "concerns": [
-            "Dehydration",
-            "Excess Oil"
-          ],
-          "size": "50g",
-          "stock": 22,
-          "rating": 4.6,
-          "reviewCount": 96,
-          "featured": false,
-          "isNew": true,
-          "howToUse": "Apply a small amount after cleansing and serum."
-        },
-        {
-          "id": "p1",
-          "name": "Gentle Cloud Cleanser",
-          "category": "Cleanser",
-          "price": 549,
-          "originalPrice": 699,
-          "images": [
-            "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=700"
-          ],
-          "description": "A gentle daily cleanser that removes impurities without stripping the skin.",
-          "ingredients": [
-            "Ceramides",
-            "Glycerin",
-            "Aloe Vera"
-          ],
-          "benefits": [
-            "Gentle cleansing",
-            "Hydration",
-            "Skin barrier support"
-          ],
-          "skinTypes": [
-            "Dry",
-            "Sensitive",
-            "Normal"
-          ],
-          "concerns": [
-            "Dryness",
-            "Sensitivity"
-          ],
-          "size": "150ml",
-          "stock": 35,
-          "rating": 4.8,
-          "reviewCount": 124,
-          "featured": true,
-          "isNew": false,
-          "howToUse": "Massage onto damp skin and rinse with lukewarm water."
-        }
-      ]
+      "items": []
     },
     {
       "id": "fJ0zxWZ2UHA",
