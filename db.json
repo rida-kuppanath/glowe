@@ -771,6 +771,14 @@
       "id": "ds1IPw-EYRE"
     }
   ],
+  "admins": [
+    {
+      "id": "a1",
+      "name": "GLOWÉ Admin",
+      "email": "admin@glowe.com",
+      "password": "admin123"
+    }
+  ],
   "orders": [
     {
       "userId": "u1",

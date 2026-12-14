@@ -11,8 +11,12 @@ import Checkout from './pages/Checkout'
 import Orders from './pages/Orders'
 import Wishlist from './pages/Wishlist'
 import Profile from './pages/Profile'
+import AdminLogin from './pages/admin/AdminLogin'
+import AdminDashboard from './pages/admin/AdminDashboard'
+import AdminProtectedRoute from './routes/AdminProtectedRoute'
 
 import MainLayout from './layouts/MainLayout'
+import AdminLayout from './layouts/AdminLayout'
 import ProtectedRoute from './routes/ProtectedRoute'
 
 function App() {
@@ -33,6 +37,11 @@ function App() {
   <Route path="/orders" element={<MainLayout><Orders /></MainLayout>} />
   <Route path="/profile" element={<MainLayout><Profile /></MainLayout>} />
 </Route>
+
+  <Route path="/admin/login" element={<AdminLogin />} />
+  <Route element={<AdminProtectedRoute />}>
+    <Route path="/admin/dashboard" element={<AdminLayout><AdminDashboard /></AdminLayout>}/>
+  </Route>
 
       </Routes>
     </BrowserRouter>
