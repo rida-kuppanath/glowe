@@ -173,23 +173,31 @@ function Home() {
 
 
     
-      <section className="px-6 py-16 md:px-16">
+      <section className="bg-[#F8F5F0] px-6 py-20 md:px-16 lg:py-28">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-sm uppercase tracking-[0.25em] text-[#8A7565]">
-              Customer Favorites
-            </p>
-            <h2 className="mt-3 text-3xl font-semibold">
-              Featured Products
-            </h2>
-          </div>
+        <div className="flex flex-col items-center text-center">
+          <p className="text-[11px] uppercase tracking-[0.35em] text-[#8A7565]">
+            CURATED FOR YOUR SKIN
+          </p>
 
+          <h2 className="mt-4 font-serif text-4xl text-[#292725] md:text-5xl">
+            The GLOWÉ Edit
+          </h2>
+
+          <p className="mt-4 max-w-md text-sm leading-7 text-[#8A7565]">
+            Meet the everyday essentials your skin will love.
+            Thoughtful formulas, timeless care.
+          </p>
+        </div>
+
+        <div className="mt-14 text-center">
           <Link
             to="/products"
-            className="text-sm underline underline-offset-4"
+            className="inline-block border border-[#292725] px-10 py-4 text-xs tracking-[0.2em] text-[#292725] transition duration-300 hover:bg-[#292725] hover:text-white"
           >
-            View All Products
+            EXPLORE ALL PRODUCTS
           </Link>
+        </div>
         </div>
 
         {isLoading && (
@@ -203,7 +211,7 @@ function Home() {
         )}
 
         {!isLoading && !isError && (
-          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             {featuredProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}

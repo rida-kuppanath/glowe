@@ -1522,6 +1522,95 @@
       "status": "placed",
       "createdAt": "2026-12-12T07:06:04.351Z",
       "id": "hUk7obaNFJg"
+    },
+    {
+      "userId": "u1",
+      "items": [
+        {
+          "id": "p12",
+          "name": "Pore Refining Toner",
+          "category": "Toner",
+          "price": 599,
+          "originalPrice": 749,
+          "images": [
+            "/public/images/Pore Refining Toner.png"
+          ],
+          "description": "A balancing toner for oily skin and the appearance of enlarged pores.",
+          "ingredients": [
+            "Niacinamide",
+            "Green Tea",
+            "Witch Hazel"
+          ],
+          "benefits": [
+            "Balances skin",
+            "Refines pore appearance",
+            "Refreshes"
+          ],
+          "skinTypes": [
+            "Oily",
+            "Combination"
+          ],
+          "concerns": [
+            "Large Pores",
+            "Excess Oil"
+          ],
+          "size": "150ml",
+          "stock": 19,
+          "rating": 4.6,
+          "reviewCount": 91,
+          "featured": false,
+          "isNew": false,
+          "howToUse": "Apply gently after cleansing, avoiding the eye area.",
+          "quantity": 1
+        },
+        {
+          "id": "p10",
+          "name": "Matte Finish Sunscreen SPF 50",
+          "category": "Sunscreen",
+          "price": 849,
+          "originalPrice": 999,
+          "images": [
+            "/public/images/Matte Finish Sunscreen SPF 50.png"
+          ],
+          "description": "A lightweight sunscreen designed for a comfortable matte finish.",
+          "ingredients": [
+            "UV Filters",
+            "Niacinamide",
+            "Silica"
+          ],
+          "benefits": [
+            "Sun protection",
+            "Matte finish",
+            "Oil control"
+          ],
+          "skinTypes": [
+            "Oily",
+            "Combination"
+          ],
+          "concerns": [
+            "Excess Oil",
+            "Sun Exposure"
+          ],
+          "size": "50ml",
+          "stock": 26,
+          "rating": 4.7,
+          "reviewCount": 112,
+          "featured": false,
+          "isNew": true,
+          "howToUse": "Apply evenly as the last step of your morning routine.",
+          "quantity": 1
+        }
+      ],
+      "total": 1448,
+      "address": {
+        "street": "Demo Street",
+        "city": "Kochi",
+        "state": "Kerala",
+        "pinCode": "1234567"
+      },
+      "status": "placed",
+      "createdAt": "2026-12-13T05:30:20.968Z",
+      "id": "06Wo4to6iLw"
     }
   ],
   "carts": [

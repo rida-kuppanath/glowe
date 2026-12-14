@@ -71,14 +71,27 @@ const handleWishlist = (e) => {
       <button
         onClick={handleWishlist}
         disabled={saveWishlistMutation.isPending}
-        className="absolute right-3 top-3 rounded-full bg-white px-3 py-2 shadow-sm"
+        className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-sm transition hover:scale-110"
       >
-        {isWishlisted ? 'Remove from Wishlist' : 'Add to Wishlist'}
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill={isWishlisted ? '#8A7565' : 'none'}
+            stroke="#8A7565"
+            strokeWidth="1.8"
+            className="h-5 w-5"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"
+            />
+          </svg>
       </button>
 
       <div className="aspect-square bg-[#F0EBE4]">
         <img
-          src={product.images[0]}
+          src={product.images?.[0]}
           alt={product.name}
           className="h-full w-full object-cover"
         />

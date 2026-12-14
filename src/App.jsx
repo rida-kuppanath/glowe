@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import ScrollToTop from './components/layout/ScrollToTop'
 
 import Home from './pages/Home'
 import Login from './pages/Login'
@@ -17,6 +18,7 @@ import ProtectedRoute from './routes/ProtectedRoute'
 function App() {
   return (
     <BrowserRouter>
+    <ScrollToTop  />
       <Routes>
   <Route path="/" element={<MainLayout><Home /></MainLayout>}/>
   <Route path="/login" element={<MainLayout><Login /></MainLayout>}/>
