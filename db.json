@@ -111,77 +111,28 @@
       "howToUse": "Apply a few drops to clean skin in the morning."
     },
     {
-      "id": "p4",
       "name": "Niacinamide Pore Serum",
       "category": "Serum",
-      "price": 749,
+      "price": 799,
       "originalPrice": 899,
+      "stock": 25,
+      "description": "A lightweight serum for improving the appearance of pores and uneven skin tone.",
       "images": [
         "/public/images/Niacinamide Pore Serum.png"
       ],
-      "description": "A lightweight serum for improving the appearance of pores and uneven skin tone.",
-      "ingredients": [
-        "Niacinamide",
-        "Zinc PCA",
-        "Glycerin"
-      ],
-      "benefits": [
-        "Balances oil",
-        "Refines pore appearance",
-        "Smooths skin"
-      ],
-      "skinTypes": [
-        "Oily",
-        "Combination"
-      ],
-      "concerns": [
-        "Large Pores",
-        "Uneven Tone"
-      ],
-      "size": "30ml",
-      "stock": 25,
-      "rating": 4.7,
-      "reviewCount": 156,
-      "featured": true,
-      "isNew": false,
-      "howToUse": "Apply 2-3 drops after cleansing."
+      "id": "p4"
     },
     {
-      "id": "p5",
       "name": "Hyaluronic Dew Serum",
       "category": "Serum",
       "price": 799,
       "originalPrice": 999,
+      "stock": 18,
+      "description": "A moisture-rich serum that helps skin feel plump and hydrated.",
       "images": [
         "/public/images/Hyaluronic Dew Serum .png"
       ],
-      "description": "A moisture-rich serum that helps skin feel plump and hydrated.",
-      "ingredients": [
-        "Hyaluronic Acid",
-        "Panthenol",
-        "Glycerin"
-      ],
-      "benefits": [
-        "Deep hydration",
-        "Plump appearance",
-        "Soft skin"
-      ],
-      "skinTypes": [
-        "Dry",
-        "Normal",
-        "Sensitive"
-      ],
-      "concerns": [
-        "Dehydration",
-        "Dryness"
-      ],
-      "size": "30ml",
-      "stock": 18,
-      "rating": 4.8,
-      "reviewCount": 132,
-      "featured": false,
-      "isNew": true,
-      "howToUse": "Apply to slightly damp skin followed by moisturizer."
+      "id": "p5"
     },
     {
       "id": "p6",
@@ -723,6 +674,30 @@
       "featured": false,
       "isNew": false,
       "howToUse": "Apply a thin layer to clean skin."
+    },
+    {
+      "name": "GLOWÉ Hydrating Night Cream",
+      "category": "Moisturizer",
+      "price": 699,
+      "originalPrice": 899,
+      "stock": 25,
+      "description": "A nourishing night cream for soft, hydrated skin.",
+      "images": [
+        "\t/images/gentle-cloud-cleanser.png"
+      ],
+      "id": "xRMzhvoS9z4"
+    },
+    {
+      "name": "Clear Balance Gel Cleanser",
+      "category": "Cleanser",
+      "price": 499,
+      "originalPrice": 549,
+      "stock": 28,
+      "description": "A refreshing gel cleanser designed for oily and combination skin.",
+      "images": [
+        "/public/images/Clear Balance Gel Cleanser.png"
+      ],
+      "id": "Ur_aw0Ve17k"
     }
   ],
   "users": [

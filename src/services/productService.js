@@ -23,3 +23,20 @@ export const getProductsPage = async (page = 1) => {
 
   return response.data
 }
+
+export const addProduct = async(productData)=>{
+  const response = await axios.post(`${BASE_URL}/products`,productData)
+
+  return response.data
+}
+
+export const updateProduct = async (id,productData)=>{
+  const response =await axios.put(`${BASE_URL}/products/${id}`,productData)
+
+  return response.data
+}
+export const deleteProduct = async (id) =>{
+  const response = await axios.delete(`${BASE_URL}/products/${id}`)
+
+  return response.data
+}
