@@ -16,10 +16,16 @@ export const loginUser= async ({email,password})=>{
         (user)=>user.password===password
     )
 
-    if(!user){
+   if(!user){
         throw new Error('invalid email or password')
     }
+    
 
+    if (user.isBlocked) {
+      throw new Error('Your account has been blocked. Please contact support.')
+    }
+
+ 
     const {password:_,...safeuser}= user
     return safeuser
 

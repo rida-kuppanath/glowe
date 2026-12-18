@@ -712,7 +712,8 @@
         "city": "Kochi",
         "state": "Kerala",
         "postalCode": "682001"
-      }
+      },
+      "isBlocked": false
     },
     {
       "id": "u2",
@@ -725,25 +726,29 @@
         "city": "Kozhikode",
         "state": "Kerala",
         "postalCode": "673001"
-      }
+      },
+      "isBlocked": true
     },
     {
       "name": "demo ",
       "email": "demo@gmail.com",
       "password": "demo123",
-      "id": "QgyfwSmgTUM"
+      "id": "QgyfwSmgTUM",
+      "isBlocked": false
     },
     {
       "name": "demo",
       "email": "demo123@glowe.com",
       "password": "ddemo123",
-      "id": "4WIyiea93qE"
+      "id": "4WIyiea93qE",
+      "isBlocked": false
     },
     {
       "name": "salih",
       "email": "salih@gmail.com",
       "password": "12345678",
-      "id": "ds1IPw-EYRE"
+      "id": "ds1IPw-EYRE",
+      "isBlocked": false
     }
   ],
   "admins": [
@@ -1750,6 +1755,11 @@
     {
       "id": "_3K_Nakh7yg",
       "userId": "ds1IPw-EYRE",
+      "items": []
+    },
+    {
+      "id": "gAry-8f-yhM",
+      "userId": "u2",
       "items": []
     }
   ],
