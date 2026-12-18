@@ -1594,6 +1594,58 @@
       "status": "placed",
       "createdAt": "2026-12-13T05:30:20.968Z",
       "id": "06Wo4to6iLw"
+    },
+    {
+      "userId": "u1",
+      "items": [
+        {
+          "id": "p2",
+          "name": "Clear Balance Gel Cleanser",
+          "category": "Cleanser",
+          "price": 449,
+          "originalPrice": 549,
+          "images": [
+            "/public/images/Clear Balance Gel Cleanser.png"
+          ],
+          "description": "A refreshing gel cleanser designed for oily and combination skin.",
+          "ingredients": [
+            "Salicylic Acid",
+            "Green Tea",
+            "Niacinamide"
+          ],
+          "benefits": [
+            "Removes excess oil",
+            "Unclogs pores",
+            "Refreshes skin"
+          ],
+          "skinTypes": [
+            "Oily",
+            "Combination"
+          ],
+          "concerns": [
+            "Acne",
+            "Excess Oil"
+          ],
+          "size": "120ml",
+          "stock": 28,
+          "rating": 4.6,
+          "reviewCount": 89,
+          "featured": true,
+          "isNew": false,
+          "howToUse": "Apply to wet skin, gently massage and rinse.",
+          "quantity": 1
+        }
+      ],
+      "total": 449,
+      "address": {
+        "street": "3irejkn",
+        "city": "yhjkm",
+        "state": "Kerala",
+        "pinCode": "1234567"
+      },
+      "status": "placed",
+      "createdAt": "2026-12-17T15:03:36.382Z",
+      "id": "K28iNjaLe8g"
     }
   ],
   "carts": [

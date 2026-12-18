@@ -5,6 +5,8 @@ import { useState ,useRef , useEffect } from "react";
 
 function AdminProducts(){
     const [editingProduct, setEditingProduct] = useState(null)
+    const [searchTerm, setSearchTerm] = useState('')
+    const [selectedCategory, setSelectedCategory] = useState('All') 
     const [showForm,setShowForm]= useState(false)
     const [formData, setFormData] = useState({
     name: '',
@@ -65,6 +67,16 @@ useEffect(() => {
 
 
 const products = data?.pages.flatMap(page => page.data) || []
+
+const filteredProducts = products.filter(product =>
+  product.name.toLowerCase().includes(searchTerm.toLowerCase())
+)
+
+const finalProducts = filteredProducts.filter(product =>
+  selectedCategory === 'All' || product.category === selectedCategory
+)
+
+
 
 const queryClient=useQueryClient()
 
@@ -162,15 +174,66 @@ const handleSubmit =(e)=>{
 
 return (
   <div className="p-6">
-    <h1 className="text-2xl font-semibold mb-6">
-      Product Management
+   <div className="flex flex-col sm:flex-row sm:items-center
+justify-between gap-4 mb-8">
+
+  <div>
+    <h1 className="text-3xl font-semibold text-[#292522]">
+      Products
     </h1>
 
-    <button 
-    onClick={()=> setShowForm(true)}
-    className="bg-black text-white px-4 py-2 rounded">
+    <p className="text-sm text-[#8B7B70] mt-2">
+      Manage your skincare collection
+    </p>
+  </div>
+
+  <button
+    onClick={() => {
+      setEditingProduct(null)
+      setFormData({
+        name: '',
+        category: '',
+        price: '',
+        originalPrice: '',
+        stock: '',
+        image: '',
+        description: '',
+      })
+      setShowForm(true)
+    }}
+    className="bg-[#292522] text-white px-5 py-3
+    rounded-lg hover:bg-[#8B7768] transition"
+  >
     + Add Product
-    </button>
+  </button>
+
+</div>
+
+
+    <div className="my-6">
+    <input
+        type="text"
+        placeholder="Search products..."
+        value={searchTerm}
+        onChange={(e) => setSearchTerm(e.target.value)}
+        className="border p-3 rounded-lg w-full max-w-md"
+    />
+   
+
+
+    <select
+    value={selectedCategory}
+    onChange={(e) => setSelectedCategory(e.target.value)}
+    className="border p-3 rounded-lg mt-3"
+    >
+    <option value="All">All Categories</option>
+    <option value="Cleanser">Cleanser</option>
+    <option value="Moisturizer">Moisturizer</option>
+    <option value="Serum">Serum</option>
+    <option value="Sunscreen">Sunscreen</option>
+    </select>
+
+ </div> 
 
     {showForm && (
     <div className="bg-gray-100 p-5 rounded-lg mt-5">
@@ -265,23 +328,32 @@ return (
     </div>
     )}
 
-    <div className="overflow-x-auto">
-      <table className="w-full border-collapse">
-        <thead>
+    <div className="bg-white border border-[#E8E0D9] rounded-xl
+        overflow-hidden mt-6">
+        <div className="overflow-x-auto">
+      <table className="w-full text-left">
+        <thead className="bg-[#F5F1EC] text-[#6B5B50]">
           <tr className="bg-gray-100 text-left">
-            <th className="p-3">Image</th>
-            <th className="p-3">Product</th>
-            <th className="p-3">Category</th>
-            <th className="p-3">Price</th>
-            <th className="p-3">Stock</th>
-            <th className="p-3">Actions</th>
+            <th className="px-6 py-4 text-sm font-semibold whitespace-nowrap">Image</th>
+            <th className="px-6 py-4 text-sm font-semibold whitespace-nowrap">Product</th>
+            <th className="px-6 py-4 text-sm font-semibold whitespace-nowrap">Category</th>
+            <th className="px-6 py-4 text-sm font-semibold whitespace-nowrap">Price</th>
+            <th className="px-6 py-4 text-sm font-semibold whitespace-nowrap">Stock</th>
+            <th className="px-6 py-4 text-sm font-semibold whitespace-nowrap">Actions</th>
           </tr>
         </thead>
 
         <tbody>
-          {products.map(product => (
-            <tr key={product.id} className="border-b">
-              <td className="p-3">
+            {finalProducts.length === 0 && (
+            <tr>
+                <td colSpan="6" className="text-center p-6 text-gray-500">
+                No products found.
+                </td>
+            </tr>
+            )}
+          {finalProducts.map(product => (
+            <tr key={product.id} className="border-t border-[#EEE8E2] hover:bg-[#FAF8F5] transition-colors">
+              <td className="px-6 py-4 text-sm text-[#403A35] whitespace-nowrap">
                 <img
                   src={product.images?.[0]?.replace('/public','')}
                   alt={product.name}
@@ -289,14 +361,19 @@ return (
                 />
               </td>
 
-              <td className="p-3">{product.name}</td>
-              <td className="p-3">{product.category}</td>
-              <td className="p-3">₹{product.price}</td>
-              <td className="p-3">{product.stock}</td>
+              <td className="px-6 py-4 text-m text-[#403A35] whitespace-nowrap">{product.name}</td>
+              <td className="px-6 py-4 text-sm text-[#403A35] whitespace-nowrap">{product.category}</td>
+              <td className="px-6 py-4 text-sm text-[#403A35] whitespace-nowrap">₹{product.price}</td>
+              <td className="px-6 py-4 text-sm text-[#403A35] whitespace-nowrap">{product.stock}</td>
 
-              <td className="p-3">
+              <td className="px-6 py-4 text-sm text-[#403A35] whitespace-nowrap">
+
+              <div className="flex items-center gap-2">
+  
                 <button
-                className="text-blue-600 mr-3"
+                className="px-3 py-1.5 text-sm font-medium
+                text-[#806B5B] bg-[#F5F0EB] rounded-md
+                hover:bg-[#E9DED4] transition"
                 onClick={() => {
                     setEditingProduct(product)
 
@@ -317,7 +394,9 @@ return (
                 </button>
 
                 <button 
-                className="text-red-600"
+                className="px-3 py-1.5 text-sm font-medium
+                text-[#B45D50] bg-[#FBEFEC] rounded-md
+                hover:bg-[#F5DEDA] transition"
                 onClick={()=>{
                     if (window.confirm('Are you sure you want to delete this product?')) {
                         deleteMutation.mutate(product.id)
@@ -326,6 +405,8 @@ return (
                 >
                   Delete
                 </button>
+            </div>
+
               </td>
             </tr>
 
@@ -334,6 +415,7 @@ return (
 
         </tbody>
       </table>
+      </div>
 {hasNextPage && (
   <div className="flex justify-center mt-6">
     <div
