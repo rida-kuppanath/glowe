@@ -16,6 +16,7 @@ import AdminDashboard from './pages/admin/AdminDashboard'
 import AdminProtectedRoute from './routes/AdminProtectedRoute'
 import AdminProducts from './pages/admin/AdminProducts'
 import AdminUsers from './pages/admin/AdminUsers'
+import AdminOrders from './pages/admin/AdminOrders'
 
 import MainLayout from './layouts/MainLayout'
 import AdminLayout from './layouts/AdminLayout'
@@ -45,6 +46,7 @@ function App() {
     <Route path="/admin/dashboard" element={<AdminLayout><AdminDashboard /></AdminLayout>}/>
     <Route path="/admin/products" element={<AdminLayout><AdminProducts /></AdminLayout>} />
     <Route path="/admin/users" element={<AdminLayout><AdminUsers /></AdminLayout>} />
+    <Route path="/admin/orders" element={<AdminLayout><AdminOrders /></AdminLayout>} />
   </Route>
 
       </Routes>

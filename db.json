@@ -809,7 +809,7 @@
         "state": "uhijkm",
         "pinCode": "ghbnjkm"
       },
-      "status": "placed",
+      "status": "processing",
       "createdAt": "2026-12-06T05:41:51.779Z",
       "id": "2R8yK6ol2l0"
     },
@@ -1043,7 +1043,7 @@
         "state": "uhijkm",
         "pinCode": "ryuefgdhjskna"
       },
-      "status": "placed",
+      "status": "shipped",
       "createdAt": "2026-12-08T06:59:14.248Z",
       "id": "VkDHAYhhNcg"
     },
