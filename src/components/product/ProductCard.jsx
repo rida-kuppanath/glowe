@@ -1,13 +1,10 @@
 import {Link} from 'react-router-dom'
-import { useDispatch, useSelector } from 'react-redux'
-import { setWishlistItems } from '../../redux/wishlistSlice'
-import { useEffect } from 'react'
+import {  useSelector } from 'react-redux'
 import { useQuery, useMutation,useQueryClient } from '@tanstack/react-query'
 import { getWishlist,saveWishlist } from '../../services/wishlistService'
 
 function ProductCard({ product }) {
 
-  const dispatch = useDispatch()
 
   const queryClient = useQueryClient()
 
@@ -19,11 +16,7 @@ function ProductCard({ product }) {
     enabled: !!user?.id,
   })
 
-  useEffect(() => {
-    if (wishlist) {
-      dispatch(setWishlistItems(wishlist.items || []))
-    }
-  }, [wishlist, dispatch])
+const wishlistItems = wishlist?.items || []
 
 
   const saveWishlistMutation = useMutation({
@@ -34,13 +27,10 @@ function ProductCard({ product }) {
     }),
 
   onSuccess: (data) => {
-    dispatch(setWishlistItems(data.items))
     queryClient.setQueryData(['wishlist', user.id], data)
   },
 })
 
-
-const wishlistItems = useSelector((state) => state.wishlist.items)
 
 const isWishlisted = wishlistItems.some(
   (item) => item.id === product.id
@@ -49,6 +39,10 @@ const isWishlisted = wishlistItems.some(
 const handleWishlist = (e) => {
   e.preventDefault()
   e.stopPropagation()
+
+  if(!user){
+    return
+  }
 
   let updatedItems
 

@@ -66,6 +66,7 @@ function AdminProfile() {
         newPassword: '',
         confirmPassword: '',
       })
+      setShowPasswordForm(false)
     },
 
     onError: (err) => {

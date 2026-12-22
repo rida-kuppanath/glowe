@@ -1,21 +1,21 @@
 import { useParams } from 'react-router-dom'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { getProduct } from '../services/productService'
-import { useDispatch ,useSelector } from 'react-redux'
-import { setCartItems } from '../redux/cartSlice'
+import { useSelector } from 'react-redux'
 import { getCart, saveCart } from '../services/cartService'
-import { useEffect } from 'react'
+
+
 
 
 function ProductDetails() {
   const { id } = useParams()
 
-  const dispatch = useDispatch()
+
 
   const queryClient = useQueryClient()
 
 const user = useSelector((state) => state.auth.user)
-const cartItems = useSelector((state) => state.cart.items)
+
 
   const {
     data: product,
@@ -35,11 +35,7 @@ const { data: cart } = useQuery({
   enabled: !!user?.id,
 })
 
-useEffect(() => {
-  if (cart) {
-    dispatch(setCartItems(cart.items || []))
-  }
-}, [cart, dispatch])
+const cartItems = cart?.items || []
 
 
 const saveCartMutation = useMutation({
@@ -50,7 +46,6 @@ const saveCartMutation = useMutation({
     }),
 
   onSuccess: (data) => {
-    dispatch(setCartItems(data.items))
     queryClient.setQueryData(['cart', user.id], data)
   },
 })
@@ -170,8 +165,11 @@ const handleAddToCart = () => {
         </div>
         <button
         onClick={handleAddToCart}
-        disabled={product.stock === 0 || saveCartMutation.isPending}
-        disabled={product.stock === 0}
+        disabled={
+          !user || 
+          product.stock===0||
+          saveCartMutation.isPending
+        }
         className="mt-8 w-full rounded-md bg-[#292725] py-3 text-white transition hover:bg-[#8A7565] disabled:cursor-not-allowed disabled:bg-gray-400"
         >
         {product.stock === 0 ? 'Out of Stock' : 'Add to Cart'}

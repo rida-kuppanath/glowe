@@ -1,42 +1,16 @@
 {
   "products": [
     {
-      "id": "p1",
       "name": "Gentle Cloud Cleanser",
       "category": "Cleanser",
       "price": 549,
       "originalPrice": 699,
-      "images": [
-        "/public/images/gentle-cloud-cleanser.png"
-      ],
-      "description": "A gentle daily cleanser that removes impurities without stripping the skin.",
-      "ingredients": [
-        "Ceramides",
-        "Glycerin",
-        "Aloe Vera"
-      ],
-      "benefits": [
-        "Gentle cleansing",
-        "Hydration",
-        "Skin barrier support"
-      ],
-      "skinTypes": [
-        "Dry",
-        "Sensitive",
-        "Normal"
-      ],
-      "concerns": [
-        "Dryness",
-        "Sensitivity"
-      ],
-      "size": "150ml",
       "stock": 35,
-      "rating": 4.8,
-      "reviewCount": 124,
-      "featured": true,
-      "isNew": false,
-      "howToUse": "Massage onto damp skin and rinse with lukewarm water.",
-      "deleted": false
+      "description": "A gentle daily cleanser that removes impurities without stripping the skin.",
+      "images": [
+        null
+      ],
+      "id": "p1"
     },
     {
       "id": "p2",
@@ -500,12 +474,12 @@
     {
       "name": "Overnight Lip Mask",
       "category": "Lip Care",
-      "price": 3333,
+      "price": 399,
       "originalPrice": 499,
       "stock": 24,
       "description": "A rich overnight lip mask for extra nourishment.",
       "images": [
-        null
+        "/public/images/Overnight Lip Mask.png"
       ],
       "id": "p16"
     },
@@ -678,6 +652,18 @@
         "/public/images/Clear Balance Gel Cleanser.png"
       ],
       "id": "Ur_aw0Ve17k"
+    },
+    {
+      "name": "",
+      "category": "",
+      "price": 0,
+      "originalPrice": 0,
+      "stock": 0,
+      "description": "",
+      "images": [
+        ""
+      ],
+      "id": "pqJn3JDVJI8"
     }
   ],
   "users": [
@@ -736,7 +722,7 @@
       "id": "a1",
       "name": "GLOWÉ Admin",
       "email": "admin@glowe.com",
-      "password": "admin123"
+      "password": "admn1122"
     }
   ],
   "orders": [
@@ -1684,6 +1670,59 @@
       "status": "shipped",
       "createdAt": "2026-12-20T14:10:02.683Z",
       "id": "5kQ2jeE9WMc"
+    },
+    {
+      "userId": "u1",
+      "items": [
+        {
+          "id": "p3",
+          "name": "Vitamin C Glow Serum",
+          "category": "Serum",
+          "price": 899,
+          "originalPrice": 1099,
+          "images": [
+            "/public/images/Vitamin C Glow Serum.png"
+          ],
+          "description": "A brightening serum formulated to improve the appearance of dull skin.",
+          "ingredients": [
+            "Vitamin C",
+            "Hyaluronic Acid",
+            "Vitamin E"
+          ],
+          "benefits": [
+            "Brighter appearance",
+            "Antioxidant support",
+            "Hydration"
+          ],
+          "skinTypes": [
+            "Normal",
+            "Combination",
+            "Dry"
+          ],
+          "concerns": [
+            "Dullness",
+            "Dark Spots"
+          ],
+          "size": "30ml",
+          "stock": 20,
+          "rating": 4.9,
+          "reviewCount": 210,
+          "featured": true,
+          "isNew": true,
+          "howToUse": "Apply a few drops to clean skin in the morning.",
+          "quantity": 1
+        }
+      ],
+      "total": 899,
+      "address": {
+        "street": "3irejkn",
+        "city": "Kochi",
+        "state": "Kerala",
+        "pinCode": "1234567"
+      },
+      "status": "placed",
+      "createdAt": "2026-12-22T09:50:12.844Z",
+      "id": "1y2kFtYFpM0"
     }
   ],
   "carts": [
@@ -1778,45 +1817,7 @@
     {
       "id": "u1",
       "userId": "u1",
-      "items": [
-        {
-          "id": "p3",
-          "name": "Vitamin C Glow Serum",
-          "category": "Serum",
-          "price": 899,
-          "originalPrice": 1099,
-          "images": [
-            "/public/images/Vitamin C Glow Serum.png"
-          ],
-          "description": "A brightening serum formulated to improve the appearance of dull skin.",
-          "ingredients": [
-            "Vitamin C",
-            "Hyaluronic Acid",
-            "Vitamin E"
-          ],
-          "benefits": [
-            "Brighter appearance",
-            "Antioxidant support",
-            "Hydration"
-          ],
-          "skinTypes": [
-            "Normal",
-            "Combination",
-            "Dry"
-          ],
-          "concerns": [
-            "Dullness",
-            "Dark Spots"
-          ],
-          "size": "30ml",
-          "stock": 20,
-          "rating": 4.9,
-          "reviewCount": 210,
-          "featured": true,
-          "isNew": true,
-          "howToUse": "Apply a few drops to clean skin in the morning."
-        }
-      ]
+      "items": []
     },
     {
       "id": "fJ0zxWZ2UHA",

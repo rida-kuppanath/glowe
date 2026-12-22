@@ -1,16 +1,15 @@
 import { useEffect } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
-import { setCartItems } from '../redux/cartSlice'
+import {  useSelector } from 'react-redux'
 import { Link } from 'react-router-dom'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { getCart, saveCart } from '../services/cartService'
 
 function Cart() {
 
-  const dispatch = useDispatch()
+
   const queryClient=useQueryClient()
 
-  const cartItems = useSelector((state) => state.cart.items)
+
   const user = useSelector((state)=>state.auth.user )
 
 
@@ -19,19 +18,13 @@ function Cart() {
     queryFn:()=>getCart(user.id),
     enabled: !!user?.id
   })
-
-  useEffect(() => {
-    if (data) {
-      dispatch(setCartItems(data.items || []))
-    }
-  }, [data, dispatch])
+const cartItems = data?.items || []
 
   const saveCartMutation = useMutation({
     mutationFn: (items) =>
       saveCart({ userId: user.id, items }),
 
     onSuccess: (data) => {
-      dispatch(setCartItems(data.items))
       queryClient.setQueryData(['cart', user.id], data)
     },
   })

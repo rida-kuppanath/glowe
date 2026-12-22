@@ -1,10 +1,9 @@
 import { useState } from "react";
-import { useSelector ,useDispatch} from "react-redux";
-import {Link, useNavigate} from 'react-router-dom'
-import { useMutation , useQueryClient} from "@tanstack/react-query";
+import { useSelector } from "react-redux";
+import { Link, useNavigate } from "react-router-dom";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createOrder } from "../services/orderService";
-import { setCartItems } from "../redux/cartSlice";
-import { saveCart } from '../services/cartService'
+import { getCart, saveCart } from "../services/cartService";
 
 function Checkout(){
 
@@ -18,12 +17,16 @@ function Checkout(){
     })
 
     const [error , setError]=useState('')
-
-    const cartItems = useSelector((state)=>state.cart.items)
     const user = useSelector((state)=>state.auth.user)
 
+const { data: cart, isLoading, isError } = useQuery({
+    queryKey: ['cart', user?.id],
+    queryFn: () => getCart(user.id),
+    enabled: !!user?.id,
+})
 
-    const dispatch=useDispatch()
+const cartItems = cart?.items || []
+
     const navigate=useNavigate()
 
     const orderMutation =useMutation({
@@ -34,8 +37,11 @@ function Checkout(){
             userId: user.id,
             items: [],
         })
+        queryClient.setQueryData(['cart', user.id], {
+            ...cart,
+            items: [],
+        })
 
-        dispatch(setCartItems([]))
         navigate('/orders')
         },
 
@@ -77,7 +83,15 @@ function Checkout(){
         [name]:value,
         }))
     }
+if (isLoading) {
+    return <p className="py-16 text-center">Loading checkout...</p>
+}
 
+if (isError) {
+    return <p className="py-16 text-center text-red-600">
+        Unable to load your cart.
+    </p>
+}
   
 
     const totalPrice= cartItems.reduce(

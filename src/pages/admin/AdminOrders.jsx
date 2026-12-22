@@ -4,11 +4,18 @@ import { getOrders, updateOrderStatus ,deleteOrder} from '../../services/adminOr
 
 function AdminOrders() {
     const [selectedOrder, setSelectedOrder] = useState(null)
+    const [search,setsearch] = useState("All")
+    const [currentPage,setCurrentPage]=useState(1)
+    const ordersPerPage =5
+
+
 
   const { data: orders = [], isLoading, isError } = useQuery({
     queryKey: ['adminOrders'],
     queryFn: getOrders,
   })
+
+  const sortedOrders = [...orders].sort((a,b)=>new Date(b.createdAt)- new Date(a.createdAt))
 
   const queryClient = useQueryClient()
 
@@ -21,6 +28,17 @@ const statusMutation = useMutation({
     })
   },
 })
+
+const searched =search === 'All'?sortedOrders:sortedOrders.filter((order)=>order.status=== search)
+
+const totalPages=Math.ceil(searched.length/ordersPerPage)
+const startIndex=(currentPage-1)* ordersPerPage
+
+const paginateOrders=searched.slice(
+  startIndex,
+  startIndex+ordersPerPage
+)
+
 
 const deleteMutation = useMutation({
   mutationFn: deleteOrder,
@@ -43,6 +61,27 @@ const deleteMutation = useMutation({
         Manage customer orders
       </p>
 
+ <div>
+<select
+value={search}
+onChange={(e)=>{setsearch(e.target.value)
+  setCurrentage(1)
+}
+}
+  className="border border-[#E8DFD5] rounded-lg px-3 py-2 mb-4 bg-white"
+>
+<option value="All">All Orders</option>
+<option value="placed">placed</option>
+<option value="processing">processing</option>
+<option value="shipped">shipped</option>
+<option value="delivered">delivered</option>
+<option value="cancelled">cancelled</option>
+
+</select>
+ 
+
+</div>
+
       <div className="bg-white rounded-xl border border-[#E8DFD5] overflow-x-auto">
         <table className="w-full text-sm text-left">
           <thead className="bg-[#F8F5F0] text-[#8A7565]">
@@ -58,7 +97,7 @@ const deleteMutation = useMutation({
           </thead>
 
           <tbody>
-            {orders.map((order) => (
+            {paginateOrders.map((order) => (
               <tr key={order.id} className="border-t border-[#E8DFD5]">
                 <td className="p-4">{order.id}</td>
                 <td className="p-4">{order.userId}</td>
@@ -114,6 +153,32 @@ const deleteMutation = useMutation({
           </tbody>
         </table>
          </div>
+         <div className="flex justify-between items-center mt-5">
+
+  <p className="text-sm text-gray-500">
+    Page {currentPage} of {totalPages || 1}
+  </p>
+
+  <div className="flex gap-2">
+
+    <button
+      onClick={() => setCurrentPage((prev) => prev - 1)}
+      disabled={currentPage === 1}
+      className="px-4 py-2 border rounded-lg disabled:opacity-40"
+    >
+      Previous
+    </button>
+
+    <button
+      onClick={() => setCurrentPage((prev) => prev + 1)}
+      disabled={currentPage === totalPages || totalPages === 0}
+      className="px-4 py-2 border rounded-lg disabled:opacity-40"
+    >
+      Next
+    </button>
+
+  </div>
+</div>
         
         {selectedOrder && (
           <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
@@ -152,6 +217,9 @@ const deleteMutation = useMutation({
                 <div>
                   <p className="text-sm text-[#8B7B70]">Order Status</p>
                   <p className="text-[#292522] capitalize">{selectedOrder.status}</p>
+                </div>
+                <div>
+
                 </div>
 
                 <div>

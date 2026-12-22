@@ -2,6 +2,8 @@ import { useDispatch, useSelector } from 'react-redux'
 import { logout } from '../../redux/authSlice'
 import {Link} from 'react-router-dom'
 import { useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { getCart } from '../../services/cartService'
 
 function Navbar() {
   const dispatch = useDispatch()
@@ -13,12 +15,18 @@ function Navbar() {
   const isAuthenticated = useSelector(
     (state)=>state.auth.isAuthenticated
   )
-  const cartItems = useSelector((state) => state.cart.items)
+const { data: cart } = useQuery({
+  queryKey: ['cart', user?.id],
+  queryFn: () => getCart(user.id),
+  enabled: !!user?.id,
+})
 
-  const cartCount = cartItems.reduce(
-    (total, item) => total + item.quantity,
-    0
-  )
+const cartCount = cart?.items?.reduce(
+  (total, item) => total + item.quantity,
+  0
+) || 0
+
+ 
 
   const handleLogout = () => {
     localStorage.removeItem('user')

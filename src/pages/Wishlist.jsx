@@ -1,14 +1,10 @@
-import { useSelector,useDispatch } from 'react-redux'
+import { useSelector } from 'react-redux'
 import { Link } from 'react-router-dom'
 import ProductCard from '../components/product/ProductCard'
-import { useEffect } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { getWishlist } from '../services/wishlistService'
-import { setWishlistItems } from '../redux/wishlistSlice'
 
 function Wishlist() {
-    const wishlistItems = useSelector((state) => state.wishlist.items)
-    const dispatch = useDispatch()
 
   const user = useSelector((state) => state.auth.user)
 
@@ -18,11 +14,8 @@ function Wishlist() {
     enabled: !!user?.id,
   })
 
-  useEffect(() => {
-    if (data) {
-      dispatch(setWishlistItems(data.items || []))
-    }
-  }, [data, dispatch])
+const wishlistItems = data?.items || []
+
 
   if (isLoading) {
   return <p className="py-16 text-center">Loading wishlist...</p>
