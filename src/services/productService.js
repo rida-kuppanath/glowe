@@ -40,3 +40,16 @@ export const deleteProduct = async (id) =>{
 
   return response.data
 }
+export const trashProduct =async(id)=>{
+ const response =await axios.patch(`${BASE_URL}/products/${id}`,{
+  deleted:true,
+ })
+ return response.data
+}
+export const restoreProduct = async (id) => {
+  const response = await axios.patch(`${BASE_URL}/products/${id}`, {
+    deleted: false,
+  })
+
+  return response.data
+}

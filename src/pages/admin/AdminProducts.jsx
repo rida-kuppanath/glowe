@@ -1,5 +1,5 @@
 import { useQuery ,useInfiniteQuery, useMutation, useQueryClient} from "@tanstack/react-query";
-import { getProductsPage ,deleteProduct ,addProduct , updateProduct} from "../../services/productService";
+import { getProductsPage ,deleteProduct ,addProduct , updateProduct, trashProduct, restoreProduct} from "../../services/productService";
 import { useState ,useRef , useEffect } from "react";
 
 
@@ -8,6 +8,7 @@ function AdminProducts(){
     const [searchTerm, setSearchTerm] = useState('')
     const [selectedCategory, setSelectedCategory] = useState('All') 
     const [showForm,setShowForm]= useState(false)
+    const [activeTab, setActiveTab] = useState('products')
     const [formData, setFormData] = useState({
     name: '',
     category: '',
@@ -51,12 +52,15 @@ useEffect(() => {
       }
     },
     {
-      threshold: 1,
+      threshold: 0,
+      rootMargin: '200px',
     }
   )
 
-  if (observerRef.current) {
-    observer.observe(observerRef.current)
+  const currentElement = observerRef.current
+
+  if (currentElement) {
+    observer.observe(currentElement)
   }
 
   return () => observer.disconnect()
@@ -66,7 +70,13 @@ useEffect(() => {
 
 
 
-const products = data?.pages.flatMap(page => page.data) || []
+const allProducts = data?.pages.flatMap(page => page.data) || []
+
+const products = allProducts.filter(product =>
+  activeTab === 'trash'
+    ? product.deleted
+    : !product.deleted
+)
 
 const filteredProducts = products.filter(product =>
   product.name.toLowerCase().includes(searchTerm.toLowerCase())
@@ -133,6 +143,24 @@ const deleteMutation=useMutation({
             queryKey:['adminproducts']
         })
     }
+})
+
+const trashMutation = useMutation({
+  mutationFn: trashProduct,
+  onSuccess: () => {
+    queryClient.invalidateQueries({
+      queryKey: ['adminproducts']
+    })
+  }
+})
+
+const restoreMutation = useMutation({
+  mutationFn: restoreProduct,
+  onSuccess: () => {
+    queryClient.invalidateQueries({
+      queryKey: ['adminproducts']
+    })
+  }
 })
 
 const handleChange =(e)=>{
@@ -327,6 +355,29 @@ justify-between gap-4 mb-8">
         </button>
     </div>
     )}
+    <div className="flex gap-3 mb-6 border-b border-[#E8DFD5]">
+  <button
+    onClick={() => setActiveTab('products')}
+    className={`px-5 py-3 font-medium transition ${
+      activeTab === 'products'
+        ? 'border-b-2 border-[#8A7565] text-[#8A7565]'
+        : 'text-gray-500 hover:text-[#8A7565]'
+    }`}
+  >
+    All Products
+  </button>
+
+  <button
+    onClick={() => setActiveTab('trash')}
+    className={`px-5 py-3 font-medium transition ${
+      activeTab === 'trash'
+        ? 'border-b-2 border-[#8A7565] text-[#8A7565]'
+        : 'text-gray-500 hover:text-[#8A7565]'
+    }`}
+  >
+    Trash
+  </button>
+</div>
 
     <div className="bg-white border border-[#E8E0D9] rounded-xl
         overflow-hidden mt-6">
@@ -368,44 +419,64 @@ justify-between gap-4 mb-8">
 
               <td className="px-6 py-4 text-sm text-[#403A35] whitespace-nowrap">
 
+
               <div className="flex items-center gap-2">
-  
-                <button
-                className="px-3 py-1.5 text-sm font-medium
-                text-[#806B5B] bg-[#F5F0EB] rounded-md
-                hover:bg-[#E9DED4] transition"
-                onClick={() => {
-                    setEditingProduct(product)
 
-                    setFormData({
-                    name: product.name,
-                    category: product.category,
-                    price: product.price,
-                    originalPrice: product.originalPrice,
-                    stock: product.stock,
-                    image: product.images?.[0] || '',
-                    description: product.description,
-                    })
+                {activeTab === 'products' ? (
+                  <>
+                    <button
+                      onClick={() => {
+                        setEditingProduct(product)
+                        setFormData({
+                          name: product.name,
+                          category: product.category,
+                          price: product.price,
+                          originalPrice: product.originalPrice,
+                          stock: product.stock,
+                          image: product.image,
+                          description: product.description,
+                        })
+                        setShowForm(true)
+                      }}
+                      className="px-3 py-1.5 text-sm text-[#8A7565] bg-[#F8F5F0] rounded-md hover:bg-[#E8DFD5]"
+                    >
+                      Edit
+                    </button>
 
-                    setShowForm(true)
-                }}
-                >
-                Edit
-                </button>
+                    <button
+                      onClick={() => trashMutation.mutate(product.id)}
+                      disabled={trashMutation.isPending}
+                      className="px-3 py-1.5 text-sm text-orange-600 bg-orange-50 rounded-md hover:bg-orange-100"
+                    >
+                      Trash
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <button
+                      onClick={() => restoreMutation.mutate(product.id)}
+                      disabled={restoreMutation.isPending}
+                      className="px-3 py-1.5 text-sm text-green-700 bg-green-50 rounded-md hover:bg-green-100"
+                    >
+                      Restore
+                    </button>
 
-                <button 
-                className="px-3 py-1.5 text-sm font-medium
-                text-[#B45D50] bg-[#FBEFEC] rounded-md
-                hover:bg-[#F5DEDA] transition"
-                onClick={()=>{
-                    if (window.confirm('Are you sure you want to delete this product?')) {
-                        deleteMutation.mutate(product.id)
-                    }
-                }}
-                >
-                  Delete
-                </button>
-            </div>
+                    <button
+                      onClick={() => {
+                        if (window.confirm('Permanently delete this product?')) {
+                          deleteMutation.mutate(product.id)
+                        }
+                      }}
+                      disabled={deleteMutation.isPending}
+                      className="px-3 py-1.5 text-sm text-red-600 bg-red-50 rounded-md hover:bg-red-100"
+                    >
+                      Delete Permanently
+                    </button>
+                  </>
+                )}
+
+              </div>
+
 
               </td>
             </tr>

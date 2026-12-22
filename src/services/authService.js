@@ -51,3 +51,12 @@ export const registerUser = async (userData) => {
 
   return safeUser
 }
+export const getUserById = async (id) => {
+  const response = await axios.get(`${BASE_URL}/users/${id}`)
+  return response.data
+}
+export const updateProfile = async (id, updatedData)=>{
+  const response = await axios.patch(`${BASE_URL}/users/${id}`,updatedData)
+
+  return response.data
+} 

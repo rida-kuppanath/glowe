@@ -5,6 +5,7 @@ import { getUsers ,updateUserStatus} from '../../services/adminUserService'
 function AdminUsers() {
     const [searchTerm, setSearchTerm] = useState('')
     const [selectedUser, setSelectedUser] = useState(null)
+    const [updatingUserId, setUpdatingUserId] = useState(null)
 
   const { data: users=[], isLoading, isError } = useQuery({
     queryKey: ['adminUsers'],
@@ -13,16 +14,27 @@ function AdminUsers() {
 
 const queryClient = useQueryClient()
 
+
+
 const statusMutation = useMutation({
   mutationFn: ({ id, isBlocked }) =>
     updateUserStatus(id, isBlocked),
+
+  onMutate: ({ id }) => {
+    setUpdatingUserId(id)
+  },
 
   onSuccess: () => {
     queryClient.invalidateQueries({
       queryKey: ['adminUsers'],
     })
   },
+
+  onSettled: () => {
+    setUpdatingUserId(null)
+  },
 })
+
 
   const filteredUsers = users.filter(user =>
     user.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -98,7 +110,7 @@ if (isError) {
                         isBlocked: !user.isBlocked,
                         })
                     }
-                    disabled={statusMutation.isPending}
+                    disabled={updatingUserId === user.id}
                     className={`px-3 py-1.5 rounded-md text-sm font-medium ${
                         user.isBlocked
                         ? 'bg-green-50 text-green-700 hover:bg-green-100'
@@ -127,32 +139,65 @@ if (isError) {
             </tbody>
         </table>
         </div>
+
         {selectedUser && (
-        <div className="bg-white border border-[#E8E0D9] rounded-xl p-6 mt-6">
+          <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
+            <div className="bg-white rounded-xl w-full max-w-lg p-6">
 
-            <div className="flex justify-between items-center mb-4">
-            <h2 className="text-xl font-semibold">
-                User Details
-            </h2>
+              <div className="flex justify-between items-center mb-6">
+                <h2 className="text-xl font-semibold text-[#292522]">
+                  User Details
+                </h2>
 
-            <button
+                <button
+                  onClick={() => setSelectedUser(null)}
+                  className="text-gray-500 hover:text-black text-xl"
+                >
+                  ✕
+                </button>
+              </div>
+
+              <div className="space-y-4">
+                <div>
+                  <p className="text-sm text-[#8B7B70]">Name</p>
+                  <p className="font-medium text-[#292522]">
+                    {selectedUser.name}
+                  </p>
+                </div>
+
+                <div>
+                  <p className="text-sm text-[#8B7B70]">Email</p>
+                  <p className="text-[#292522]">
+                    {selectedUser.email}
+                  </p>
+                </div>
+
+                <div>
+                  <p className="text-sm text-[#8B7B70]">User ID</p>
+                  <p className="text-[#292522]">
+                    {selectedUser.id}
+                  </p>
+                </div>
+
+                <div>
+                  <p className="text-sm text-[#8B7B70]">Account Status</p>
+                  <p className="text-[#292522]">
+                    {selectedUser.isBlocked ? 'Blocked' : 'Active'}
+                  </p>
+                </div>
+              </div>
+
+              <button
                 onClick={() => setSelectedUser(null)}
-                className="text-gray-500 hover:text-black"
-            >
+                className="mt-6 w-full bg-[#292725] text-white py-3 rounded-lg hover:bg-[#8A7565] transition"
+              >
                 Close
-            </button>
+              </button>
+
             </div>
-
-            <p><strong>Name:</strong> {selectedUser.name}</p>
-            <p><strong>Email:</strong> {selectedUser.email}</p>
-            <p><strong>User ID:</strong> {selectedUser.id}</p>
-            <p>
-            <strong>Status:</strong>
-            {selectedUser.isBlocked ? ' Blocked' : ' Active'}
-            </p>
-
-        </div>
+          </div>
         )}
+
 
     </div>
   )

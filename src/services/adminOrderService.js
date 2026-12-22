@@ -13,3 +13,7 @@ export const updateOrderStatus = async (id, status) => {
 
   return response.data
 }
+export const deleteOrder = async (id) => {
+  const response = await axios.delete(`${BASE_URL}/orders/${id}`)
+  return response.data
+}

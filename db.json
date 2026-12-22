@@ -35,7 +35,8 @@
       "reviewCount": 124,
       "featured": true,
       "isNew": false,
-      "howToUse": "Massage onto damp skin and rinse with lukewarm water."
+      "howToUse": "Massage onto damp skin and rinse with lukewarm water.",
+      "deleted": false
     },
     {
       "id": "p2",
@@ -71,7 +72,8 @@
       "reviewCount": 89,
       "featured": true,
       "isNew": false,
-      "howToUse": "Apply to wet skin, gently massage and rinse."
+      "howToUse": "Apply to wet skin, gently massage and rinse.",
+      "deleted": false
     },
     {
       "id": "p3",
@@ -496,38 +498,16 @@
       "howToUse": "Apply to lips whenever they feel dry."
     },
     {
-      "id": "p16",
       "name": "Overnight Lip Mask",
       "category": "Lip Care",
-      "price": 399,
+      "price": 3333,
       "originalPrice": 499,
-      "images": [
-        "/public/images/Overnight Lip Mask.png"
-      ],
-      "description": "A rich overnight lip mask for extra nourishment.",
-      "ingredients": [
-        "Ceramides",
-        "Shea Butter",
-        "Squalane"
-      ],
-      "benefits": [
-        "Nourishment",
-        "Soft lips",
-        "Moisture retention"
-      ],
-      "skinTypes": [
-        "All Skin Types"
-      ],
-      "concerns": [
-        "Dry Lips"
-      ],
-      "size": "20g",
       "stock": 24,
-      "rating": 4.7,
-      "reviewCount": 83,
-      "featured": false,
-      "isNew": true,
-      "howToUse": "Apply a generous layer before bedtime."
+      "description": "A rich overnight lip mask for extra nourishment.",
+      "images": [
+        null
+      ],
+      "id": "p16"
     },
     {
       "id": "p17",
@@ -703,7 +683,7 @@
   "users": [
     {
       "id": "u1",
-      "name": "Demo Customer",
+      "name": "Demo user",
       "email": "demo@glowe.com",
       "password": "demo123",
       "phone": "9876543210",
@@ -727,7 +707,7 @@
         "state": "Kerala",
         "postalCode": "673001"
       },
-      "isBlocked": true
+      "isBlocked": false
     },
     {
       "name": "demo ",
@@ -862,7 +842,7 @@
         "state": "uhijkm",
         "pinCode": "ftyghujiko"
       },
-      "status": "placed",
+      "status": "cancelled",
       "createdAt": "2026-12-07T12:52:46.384Z",
       "id": "EyNajMfmzn4"
     },
@@ -1651,6 +1631,59 @@
       "status": "placed",
       "createdAt": "2026-12-17T15:03:36.382Z",
       "id": "K28iNjaLe8g"
+    },
+    {
+      "userId": "u1",
+      "items": [
+        {
+          "id": "p3",
+          "name": "Vitamin C Glow Serum",
+          "category": "Serum",
+          "price": 899,
+          "originalPrice": 1099,
+          "images": [
+            "/public/images/Vitamin C Glow Serum.png"
+          ],
+          "description": "A brightening serum formulated to improve the appearance of dull skin.",
+          "ingredients": [
+            "Vitamin C",
+            "Hyaluronic Acid",
+            "Vitamin E"
+          ],
+          "benefits": [
+            "Brighter appearance",
+            "Antioxidant support",
+            "Hydration"
+          ],
+          "skinTypes": [
+            "Normal",
+            "Combination",
+            "Dry"
+          ],
+          "concerns": [
+            "Dullness",
+            "Dark Spots"
+          ],
+          "size": "30ml",
+          "stock": 20,
+          "rating": 4.9,
+          "reviewCount": 210,
+          "featured": true,
+          "isNew": true,
+          "howToUse": "Apply a few drops to clean skin in the morning.",
+          "quantity": 3
+        }
+      ],
+      "total": 2697,
+      "address": {
+        "street": "3irejkn",
+        "city": "yhjkm",
+        "state": "Kerala",
+        "pinCode": "123456"
+      },
+      "status": "shipped",
+      "createdAt": "2026-12-20T14:10:02.683Z",
+      "id": "5kQ2jeE9WMc"
     }
   ],
   "carts": [
@@ -1745,7 +1778,45 @@
     {
       "id": "u1",
       "userId": "u1",
-      "items": []
+      "items": [
+        {
+          "id": "p3",
+          "name": "Vitamin C Glow Serum",
+          "category": "Serum",
+          "price": 899,
+          "originalPrice": 1099,
+          "images": [
+            "/public/images/Vitamin C Glow Serum.png"
+          ],
+          "description": "A brightening serum formulated to improve the appearance of dull skin.",
+          "ingredients": [
+            "Vitamin C",
+            "Hyaluronic Acid",
+            "Vitamin E"
+          ],
+          "benefits": [
+            "Brighter appearance",
+            "Antioxidant support",
+            "Hydration"
+          ],
+          "skinTypes": [
+            "Normal",
+            "Combination",
+            "Dry"
+          ],
+          "concerns": [
+            "Dullness",
+            "Dark Spots"
+          ],
+          "size": "30ml",
+          "stock": 20,
+          "rating": 4.9,
+          "reviewCount": 210,
+          "featured": true,
+          "isNew": true,
+          "howToUse": "Apply a few drops to clean skin in the morning."
+        }
+      ]
     },
     {
       "id": "fJ0zxWZ2UHA",
@@ -1761,6 +1832,26 @@
       "id": "gAry-8f-yhM",
       "userId": "u2",
       "items": []
+    }
+  ],
+  "messages": [
+    {
+      "id": "m1",
+      "name": "Ananya",
+      "email": "ananya@gmail.com",
+      "subject": "Product enquiry",
+      "message": "I would like to know more about your Vitamin C serum.",
+      "isRead": false,
+      "createdAt": "2026-12-20T10:30:00.000Z"
+    },
+    {
+      "id": "m2",
+      "name": "Priya",
+      "email": "priya@gmail.com",
+      "subject": "Order enquiry",
+      "message": "Can you update me about my order?",
+      "isRead": true,
+      "createdAt": "2026-12-19T09:00:00.000Z"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

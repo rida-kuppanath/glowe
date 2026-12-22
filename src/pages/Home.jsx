@@ -180,9 +180,15 @@ function Home() {
             CURATED FOR YOUR SKIN
           </p>
 
-          <h2 className="mt-4 font-serif text-4xl text-[#292725] md:text-5xl">
-            The GLOWÉ Edit
-          </h2>
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.35em] text-[#8A7565]">
+              CURATED FOR YOUR SKIN
+            </p>
+
+            <h2 className="mt-4 font-serif text-4xl text-[#292725] md:text-5xl">
+              The GLOWÉ Edit
+            </h2>
+          </div>
 
           <p className="mt-4 max-w-md text-sm leading-7 text-[#8A7565]">
             Meet the everyday essentials your skin will love.
@@ -212,8 +218,9 @@ function Home() {
 
         {!isLoading && !isError && (
           <div className="mt-12 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-            {featuredProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
+            {featuredProducts.map((product, index) => (
+
+                <ProductCard product={product} />
             ))}
           </div>
         )}

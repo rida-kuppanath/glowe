@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useQuery , useMutation, useQueryClient } from '@tanstack/react-query'
-import { getOrders, updateOrderStatus } from '../../services/adminOrderService'
+import { getOrders, updateOrderStatus ,deleteOrder} from '../../services/adminOrderService'
 
 function AdminOrders() {
     const [selectedOrder, setSelectedOrder] = useState(null)
@@ -19,6 +19,17 @@ const statusMutation = useMutation({
     queryClient.invalidateQueries({
       queryKey: ['adminOrders'],
     })
+  },
+})
+
+const deleteMutation = useMutation({
+  mutationFn: deleteOrder,
+
+  onSuccess: () => {
+    queryClient.invalidateQueries({
+      queryKey: ['adminOrders'],
+    })
+    setSelectedOrder(null)
   },
 })
 
@@ -77,55 +88,113 @@ const statusMutation = useMutation({
                     <option value="cancelled">Cancelled</option>
                   </select>
                 </td>
-                <td className="p-4">
+                <td className="p-4 whitespace-nowrap">
+                  <div className="flex items-center gap-3">
                 <button
                     onClick={() => setSelectedOrder(order)}
                     className="text-[#8A7565] font-medium hover:underline"
                 >
                     View Details
                 </button>
+                <button
+                  onClick={() => {
+                    if (window.confirm('Are you sure you want to permanently delete this order?')) {
+                      deleteMutation.mutate(order.id)
+                    }
+                  }}
+                  disabled={deleteMutation.isPending}
+                  className="text-red-600 font-medium hover:underline ml-3"
+                >
+                  Delete
+                </button>
+                </div>
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
          </div>
+        
         {selectedOrder && (
-            <div className="mt-6 bg-white border border-[#E8DFD5] rounded-xl p-6">
-                <div className="flex justify-between items-center mb-4">
-                <h2 className="text-lg font-semibold">Order Details</h2>
+          <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
+            <div className="bg-white rounded-xl w-full max-w-lg p-6 max-h-[90vh] overflow-y-auto">
+
+              <div className="flex justify-between items-center mb-6">
+                <h2 className="text-xl font-semibold text-[#292522]">
+                  Order Details
+                </h2>
 
                 <button
-                    onClick={() => setSelectedOrder(null)}
-                    className="text-sm text-[#8A7565] hover:underline"
+                  onClick={() => setSelectedOrder(null)}
+                  className="text-gray-500 hover:text-black text-xl"
                 >
-                    Close
+                  ✕
                 </button>
+              </div>
+
+              <div className="space-y-4">
+
+                <div>
+                  <p className="text-sm text-[#8B7B70]">Order ID</p>
+                  <p className="font-medium text-[#292522]">{selectedOrder.id}</p>
                 </div>
 
-                <p><strong>Order ID:</strong> {selectedOrder.id}</p>
-                <p><strong>User ID:</strong> {selectedOrder.userId}</p>
-                <p><strong>Total:</strong> ₹{selectedOrder.total}</p>
-                <p><strong>Status:</strong> {selectedOrder.status}</p>
-
-                <h3 className="font-semibold mt-4 mb-2">Products</h3>
-
-                {selectedOrder.items.map((item) => (
-                <div key={item.id} className="flex justify-between py-2 border-b">
-                    <span>{item.name} × {item.quantity}</span>
-                    <span>₹{item.price * item.quantity}</span>
+                <div>
+                  <p className="text-sm text-[#8B7B70]">User ID</p>
+                  <p className="text-[#292522]">{selectedOrder.userId}</p>
                 </div>
-                ))}
 
-                <h3 className="font-semibold mt-4 mb-2">Delivery Address</h3>
+                <div>
+                  <p className="text-sm text-[#8B7B70]">Total Amount</p>
+                  <p className="font-medium text-[#292522]">₹{selectedOrder.total}</p>
+                </div>
 
-                <p>{selectedOrder.address.street}</p>
-                <p>
-                {selectedOrder.address.city}, {selectedOrder.address.state}
-                </p>
-                <p>{selectedOrder.address.pinCode}</p>
+                <div>
+                  <p className="text-sm text-[#8B7B70]">Order Status</p>
+                  <p className="text-[#292522] capitalize">{selectedOrder.status}</p>
+                </div>
+
+                <div>
+                  <p className="text-sm text-[#8B7B70]">Products</p>
+
+                  <div className="bg-[#F8F5F0] rounded-lg p-4 space-y-3">
+                    {selectedOrder.items.map((item) => (
+                      <div key={item.id} className="flex justify-between gap-4">
+                        <span className="text-[#292522]">
+                          {item.name} × {item.quantity}
+                        </span>
+                        <span className="text-[#292522]">
+                          ₹{item.price * item.quantity}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <p className="text-sm text-[#8B7B70]">Delivery Address</p>
+                  <div className="bg-[#F8F5F0] rounded-lg p-4 text-[#292522]">
+                    <p>{selectedOrder.address.street}</p>
+                    <p>
+                      {selectedOrder.address.city}, {selectedOrder.address.state}
+                    </p>
+                    <p>{selectedOrder.address.pinCode}</p>
+                  </div>
+                </div>
+
+              </div>
+
+              <button
+                onClick={() => setSelectedOrder(null)}
+                className="mt-6 w-full bg-[#292725] text-white py-3 rounded-lg hover:bg-[#8A7565] transition"
+              >
+                Close
+              </button>
+
             </div>
-            )}
+          </div>
+        )}
+
      
     </div>
   )

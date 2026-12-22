@@ -17,7 +17,7 @@ const adminAuthSlice= createSlice({
 
         adminLogout:(state)=>{
             state.admin=null
-            state.isAdminAuthenticated=true
+            state.isAdminAuthenticated=false
             localStorage.removeItem('admin')
         },
     },

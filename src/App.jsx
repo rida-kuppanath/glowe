@@ -17,6 +17,9 @@ import AdminProtectedRoute from './routes/AdminProtectedRoute'
 import AdminProducts from './pages/admin/AdminProducts'
 import AdminUsers from './pages/admin/AdminUsers'
 import AdminOrders from './pages/admin/AdminOrders'
+import AuthStatusWatcher from './components/common/AuthStatusWatcher'
+
+import AdminProfile from './pages/admin/AdminProfile'
 
 import MainLayout from './layouts/MainLayout'
 import AdminLayout from './layouts/AdminLayout'
@@ -26,6 +29,7 @@ function App() {
   return (
     <BrowserRouter>
     <ScrollToTop  />
+    <AuthStatusWatcher />
       <Routes>
   <Route path="/" element={<MainLayout><Home /></MainLayout>}/>
   <Route path="/login" element={<MainLayout><Login /></MainLayout>}/>
@@ -47,6 +51,7 @@ function App() {
     <Route path="/admin/products" element={<AdminLayout><AdminProducts /></AdminLayout>} />
     <Route path="/admin/users" element={<AdminLayout><AdminUsers /></AdminLayout>} />
     <Route path="/admin/orders" element={<AdminLayout><AdminOrders /></AdminLayout>} />
+    <Route path="/admin/profile" element={<AdminLayout><AdminProfile /></AdminLayout>} />
   </Route>
 
       </Routes>
